@@ -3982,7 +3982,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"fileName\": \"fileName\",\n  \"contentType\": \"contentType\",\n  \"data\": \"data\",\n  \"senderId\": \"senderId\",\n  \"receiverId\": \"receiverId\"\n}",
+        "body": "{\n  \"fileName\": \"fileName\",\n  \"contentType\": \"contentType\",\n  \"data\": \"data\",\n  \"sha256\": \"sha256\",\n  \"senderId\": \"senderId\",\n  \"receiverId\": \"receiverId\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }

@@ -2443,11 +2443,14 @@ func (i *InvoicesPdfSalesRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	invoicesPeppolSendSalesRequestFieldID = big.NewInt(1 << 0)
+	invoicesPeppolSendSalesRequestFieldID             = big.NewInt(1 << 0)
+	invoicesPeppolSendSalesRequestFieldExpectedSha256 = big.NewInt(1 << 1)
 )
 
 type InvoicesPeppolSendSalesRequest struct {
 	ID string `json:"id" url:"-"`
+	// The `sha256` that `sales/invoices/peppol-xml` returned for the approved file, as 64 hexadecimal characters
+	ExpectedSha256 *string `json:"expectedSha256,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -2465,6 +2468,13 @@ func (i *InvoicesPeppolSendSalesRequest) require(field *big.Int) {
 func (i *InvoicesPeppolSendSalesRequest) SetID(id string) {
 	i.ID = id
 	i.require(invoicesPeppolSendSalesRequestFieldID)
+}
+
+// SetExpectedSha256 sets the ExpectedSha256 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesPeppolSendSalesRequest) SetExpectedSha256(expectedSha256 *string) {
+	i.ExpectedSha256 = expectedSha256
+	i.require(invoicesPeppolSendSalesRequestFieldExpectedSha256)
 }
 
 func (i *InvoicesPeppolSendSalesRequest) UnmarshalJSON(data []byte) error {
@@ -34951,14 +34961,16 @@ var (
 	invoicesPeppolXMLSalesResponseFieldFileName    = big.NewInt(1 << 0)
 	invoicesPeppolXMLSalesResponseFieldContentType = big.NewInt(1 << 1)
 	invoicesPeppolXMLSalesResponseFieldData        = big.NewInt(1 << 2)
-	invoicesPeppolXMLSalesResponseFieldSenderID    = big.NewInt(1 << 3)
-	invoicesPeppolXMLSalesResponseFieldReceiverID  = big.NewInt(1 << 4)
+	invoicesPeppolXMLSalesResponseFieldSha256      = big.NewInt(1 << 3)
+	invoicesPeppolXMLSalesResponseFieldSenderID    = big.NewInt(1 << 4)
+	invoicesPeppolXMLSalesResponseFieldReceiverID  = big.NewInt(1 << 5)
 )
 
 type InvoicesPeppolXMLSalesResponse struct {
 	FileName    string `json:"fileName" url:"fileName"`
 	ContentType string `json:"contentType" url:"contentType"`
 	Data        string `json:"data" url:"data"`
+	Sha256      string `json:"sha256" url:"sha256"`
 	SenderID    string `json:"senderId" url:"senderId"`
 	ReceiverID  string `json:"receiverId" url:"receiverId"`
 
@@ -34988,6 +35000,13 @@ func (i *InvoicesPeppolXMLSalesResponse) GetData() string {
 		return ""
 	}
 	return i.Data
+}
+
+func (i *InvoicesPeppolXMLSalesResponse) GetSha256() string {
+	if i == nil {
+		return ""
+	}
+	return i.Sha256
 }
 
 func (i *InvoicesPeppolXMLSalesResponse) GetSenderID() string {
@@ -35037,6 +35056,13 @@ func (i *InvoicesPeppolXMLSalesResponse) SetContentType(contentType string) {
 func (i *InvoicesPeppolXMLSalesResponse) SetData(data string) {
 	i.Data = data
 	i.require(invoicesPeppolXMLSalesResponseFieldData)
+}
+
+// SetSha256 sets the Sha256 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesPeppolXMLSalesResponse) SetSha256(sha256 string) {
+	i.Sha256 = sha256
+	i.require(invoicesPeppolXMLSalesResponseFieldSha256)
 }
 
 // SetSenderID sets the SenderID field and marks it as non-optional;
