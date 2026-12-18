@@ -6814,6 +6814,13 @@ func TestEnumSubscriptionsCreateWebhooksRequestEventsItem(t *testing.T) {
 		assert.Equal(t, SubscriptionsCreateWebhooksRequestEventsItem("bank_feed.synced"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_document_capture_ksef_received", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubscriptionsCreateWebhooksRequestEventsItemFromString("document_capture.ksef_received")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubscriptionsCreateWebhooksRequestEventsItem("document_capture.ksef_received"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_document_capture_peppol_received", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewSubscriptionsCreateWebhooksRequestEventsItemFromString("document_capture.peppol_received")
@@ -7008,6 +7015,27 @@ func TestEnumSubscriptionsCreateWebhooksRequestEventsItem(t *testing.T) {
 		val, err := NewSubscriptionsCreateWebhooksRequestEventsItemFromString("revenue_recognition.posted")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, SubscriptionsCreateWebhooksRequestEventsItem("revenue_recognition.posted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sale_invoice_einvoice_accepted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubscriptionsCreateWebhooksRequestEventsItemFromString("sale_invoice.einvoice_accepted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubscriptionsCreateWebhooksRequestEventsItem("sale_invoice.einvoice_accepted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sale_invoice_einvoice_failed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubscriptionsCreateWebhooksRequestEventsItemFromString("sale_invoice.einvoice_failed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubscriptionsCreateWebhooksRequestEventsItem("sale_invoice.einvoice_failed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sale_invoice_einvoice_rejected", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubscriptionsCreateWebhooksRequestEventsItemFromString("sale_invoice.einvoice_rejected")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubscriptionsCreateWebhooksRequestEventsItem("sale_invoice.einvoice_rejected"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_sale_invoice_einvoice_sent", func(t *testing.T) {
@@ -7373,6 +7401,13 @@ func TestEnumSubscriptionsUpdateWebhooksRequestEventsItem(t *testing.T) {
 		assert.Equal(t, SubscriptionsUpdateWebhooksRequestEventsItem("bank_feed.synced"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_document_capture_ksef_received", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubscriptionsUpdateWebhooksRequestEventsItemFromString("document_capture.ksef_received")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubscriptionsUpdateWebhooksRequestEventsItem("document_capture.ksef_received"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_document_capture_peppol_received", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewSubscriptionsUpdateWebhooksRequestEventsItemFromString("document_capture.peppol_received")
@@ -7567,6 +7602,27 @@ func TestEnumSubscriptionsUpdateWebhooksRequestEventsItem(t *testing.T) {
 		val, err := NewSubscriptionsUpdateWebhooksRequestEventsItemFromString("revenue_recognition.posted")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, SubscriptionsUpdateWebhooksRequestEventsItem("revenue_recognition.posted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sale_invoice_einvoice_accepted", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubscriptionsUpdateWebhooksRequestEventsItemFromString("sale_invoice.einvoice_accepted")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubscriptionsUpdateWebhooksRequestEventsItem("sale_invoice.einvoice_accepted"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sale_invoice_einvoice_failed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubscriptionsUpdateWebhooksRequestEventsItemFromString("sale_invoice.einvoice_failed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubscriptionsUpdateWebhooksRequestEventsItem("sale_invoice.einvoice_failed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_sale_invoice_einvoice_rejected", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubscriptionsUpdateWebhooksRequestEventsItemFromString("sale_invoice.einvoice_rejected")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubscriptionsUpdateWebhooksRequestEventsItem("sale_invoice.einvoice_rejected"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_sale_invoice_einvoice_sent", func(t *testing.T) {

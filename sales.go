@@ -1507,7 +1507,8 @@ var (
 	invoicesCreateSalesRequestFieldSalesTaxPercent              = big.NewInt(1 << 30)
 	invoicesCreateSalesRequestFieldSalesTaxJurisdiction         = big.NewInt(1 << 31)
 	invoicesCreateSalesRequestFieldDeliveryAddress              = big.NewInt(1 << 32)
-	invoicesCreateSalesRequestFieldLines                        = big.NewInt(1 << 33)
+	invoicesCreateSalesRequestFieldAdvanceOrder                 = big.NewInt(1 << 33)
+	invoicesCreateSalesRequestFieldLines                        = big.NewInt(1 << 34)
 )
 
 type InvoicesCreateSalesRequest struct {
@@ -1552,7 +1553,9 @@ type InvoicesCreateSalesRequest struct {
 	SalesTaxJurisdiction *string `json:"salesTaxJurisdiction,omitempty" url:"-"`
 	// Where the goods or services are delivered, when not at the customer's address; it decides the state of the sales tax when `salesTaxJurisdiction` is not given.
 	DeliveryAddress *InvoicesCreateSalesRequestDeliveryAddress `json:"deliveryAddress,omitempty" url:"-"`
-	Lines           []*InvoicesCreateSalesRequestLinesItem     `json:"lines" url:"-"`
+	// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+	AdvanceOrder *InvoicesCreateSalesRequestAdvanceOrder `json:"advanceOrder,omitempty" url:"-"`
+	Lines        []*InvoicesCreateSalesRequestLinesItem  `json:"lines" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1794,6 +1797,13 @@ func (i *InvoicesCreateSalesRequest) SetSalesTaxJurisdiction(salesTaxJurisdictio
 func (i *InvoicesCreateSalesRequest) SetDeliveryAddress(deliveryAddress *InvoicesCreateSalesRequestDeliveryAddress) {
 	i.DeliveryAddress = deliveryAddress
 	i.require(invoicesCreateSalesRequestFieldDeliveryAddress)
+}
+
+// SetAdvanceOrder sets the AdvanceOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesRequest) SetAdvanceOrder(advanceOrder *InvoicesCreateSalesRequestAdvanceOrder) {
+	i.AdvanceOrder = advanceOrder
+	i.require(invoicesCreateSalesRequestFieldAdvanceOrder)
 }
 
 // SetLines sets the Lines field and marks it as non-optional;
@@ -2794,7 +2804,8 @@ var (
 	invoicesUpdateSalesRequestFieldSalesTaxPercent              = big.NewInt(1 << 26)
 	invoicesUpdateSalesRequestFieldSalesTaxJurisdiction         = big.NewInt(1 << 27)
 	invoicesUpdateSalesRequestFieldDeliveryAddress              = big.NewInt(1 << 28)
-	invoicesUpdateSalesRequestFieldLines                        = big.NewInt(1 << 29)
+	invoicesUpdateSalesRequestFieldAdvanceOrder                 = big.NewInt(1 << 29)
+	invoicesUpdateSalesRequestFieldLines                        = big.NewInt(1 << 30)
 )
 
 type InvoicesUpdateSalesRequest struct {
@@ -2828,7 +2839,9 @@ type InvoicesUpdateSalesRequest struct {
 	// The US state the sales tax is collected for, as an ISO 3166-2 code such as `US-CA`
 	SalesTaxJurisdiction *string                                    `json:"salesTaxJurisdiction,omitempty" url:"-"`
 	DeliveryAddress      *InvoicesUpdateSalesRequestDeliveryAddress `json:"deliveryAddress,omitempty" url:"-"`
-	Lines                []*InvoicesUpdateSalesRequestLinesItem     `json:"lines,omitempty" url:"-"`
+	// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+	AdvanceOrder *InvoicesUpdateSalesRequestAdvanceOrder `json:"advanceOrder,omitempty" url:"-"`
+	Lines        []*InvoicesUpdateSalesRequestLinesItem  `json:"lines,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -3042,6 +3055,13 @@ func (i *InvoicesUpdateSalesRequest) SetSalesTaxJurisdiction(salesTaxJurisdictio
 func (i *InvoicesUpdateSalesRequest) SetDeliveryAddress(deliveryAddress *InvoicesUpdateSalesRequestDeliveryAddress) {
 	i.DeliveryAddress = deliveryAddress
 	i.require(invoicesUpdateSalesRequestFieldDeliveryAddress)
+}
+
+// SetAdvanceOrder sets the AdvanceOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesRequest) SetAdvanceOrder(advanceOrder *InvoicesUpdateSalesRequestAdvanceOrder) {
+	i.AdvanceOrder = advanceOrder
+	i.require(invoicesUpdateSalesRequestFieldAdvanceOrder)
 }
 
 // SetLines sets the Lines field and marks it as non-optional;
@@ -13387,35 +13407,36 @@ var (
 	invoicesApplyAdvanceSalesResponseFieldSeriesLabel                  = big.NewInt(1 << 42)
 	invoicesApplyAdvanceSalesResponseFieldDiscountPercent              = big.NewInt(1 << 43)
 	invoicesApplyAdvanceSalesResponseFieldOrderNumber                  = big.NewInt(1 << 44)
-	invoicesApplyAdvanceSalesResponseFieldIssuedByName                 = big.NewInt(1 << 45)
-	invoicesApplyAdvanceSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 46)
-	invoicesApplyAdvanceSalesResponseFieldReceivedByName               = big.NewInt(1 << 47)
-	invoicesApplyAdvanceSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 48)
-	invoicesApplyAdvanceSalesResponseFieldLocale                       = big.NewInt(1 << 49)
-	invoicesApplyAdvanceSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 50)
-	invoicesApplyAdvanceSalesResponseFieldLockedAt                     = big.NewInt(1 << 51)
-	invoicesApplyAdvanceSalesResponseFieldLockedBy                     = big.NewInt(1 << 52)
-	invoicesApplyAdvanceSalesResponseFieldPayToken                     = big.NewInt(1 << 53)
-	invoicesApplyAdvanceSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 54)
-	invoicesApplyAdvanceSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 55)
-	invoicesApplyAdvanceSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 56)
-	invoicesApplyAdvanceSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 57)
-	invoicesApplyAdvanceSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 58)
-	invoicesApplyAdvanceSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 59)
-	invoicesApplyAdvanceSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 60)
-	invoicesApplyAdvanceSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 61)
-	invoicesApplyAdvanceSalesResponseFieldEinvoiceSentAt               = big.NewInt(1 << 62)
-	invoicesApplyAdvanceSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	invoicesApplyAdvanceSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	invoicesApplyAdvanceSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	invoicesApplyAdvanceSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	invoicesApplyAdvanceSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	invoicesApplyAdvanceSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	invoicesApplyAdvanceSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	invoicesApplyAdvanceSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	invoicesApplyAdvanceSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	invoicesApplyAdvanceSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	invoicesApplyAdvanceSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesApplyAdvanceSalesResponseFieldAdvanceOrder                 = big.NewInt(1 << 45)
+	invoicesApplyAdvanceSalesResponseFieldIssuedByName                 = big.NewInt(1 << 46)
+	invoicesApplyAdvanceSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 47)
+	invoicesApplyAdvanceSalesResponseFieldReceivedByName               = big.NewInt(1 << 48)
+	invoicesApplyAdvanceSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 49)
+	invoicesApplyAdvanceSalesResponseFieldLocale                       = big.NewInt(1 << 50)
+	invoicesApplyAdvanceSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 51)
+	invoicesApplyAdvanceSalesResponseFieldLockedAt                     = big.NewInt(1 << 52)
+	invoicesApplyAdvanceSalesResponseFieldLockedBy                     = big.NewInt(1 << 53)
+	invoicesApplyAdvanceSalesResponseFieldPayToken                     = big.NewInt(1 << 54)
+	invoicesApplyAdvanceSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 55)
+	invoicesApplyAdvanceSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 56)
+	invoicesApplyAdvanceSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 57)
+	invoicesApplyAdvanceSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 58)
+	invoicesApplyAdvanceSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 59)
+	invoicesApplyAdvanceSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 60)
+	invoicesApplyAdvanceSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 61)
+	invoicesApplyAdvanceSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 62)
+	invoicesApplyAdvanceSalesResponseFieldEinvoiceSentAt               = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	invoicesApplyAdvanceSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	invoicesApplyAdvanceSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	invoicesApplyAdvanceSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	invoicesApplyAdvanceSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	invoicesApplyAdvanceSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	invoicesApplyAdvanceSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	invoicesApplyAdvanceSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	invoicesApplyAdvanceSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	invoicesApplyAdvanceSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	invoicesApplyAdvanceSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesApplyAdvanceSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 74)
 )
 
 type InvoicesApplyAdvanceSalesResponse struct {
@@ -13465,32 +13486,34 @@ type InvoicesApplyAdvanceSalesResponse struct {
 	SeriesLabel                  *string                                     `json:"seriesLabel,omitempty" url:"seriesLabel,omitempty"`
 	DiscountPercent              string                                      `json:"discountPercent" url:"discountPercent"`
 	OrderNumber                  *string                                     `json:"orderNumber,omitempty" url:"orderNumber,omitempty"`
-	IssuedByName                 *string                                     `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
-	IssuedByTitle                *string                                     `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
-	ReceivedByName               *string                                     `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
-	ReceivedByTitle              *string                                     `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
-	Locale                       *string                                     `json:"locale,omitempty" url:"locale,omitempty"`
-	RecurringInvoiceID           *string                                     `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
-	LockedAt                     *time.Time                                  `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
-	LockedBy                     *string                                     `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
-	PayToken                     *string                                     `json:"payToken,omitempty" url:"payToken,omitempty"`
-	PayLinkEnabled               bool                                        `json:"payLinkEnabled" url:"payLinkEnabled"`
-	DebtRemindersEnabled         bool                                        `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
-	EinvoiceSystem               *string                                     `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
-	EinvoiceTransport            *string                                     `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
-	EinvoiceMessageID            *string                                     `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
-	EinvoiceNumber               *string                                     `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
-	EinvoiceStatus               *string                                     `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
-	EinvoiceDetail               *string                                     `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
-	EinvoiceSentAt               *time.Time                                  `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
-	EinvoiceCheckedAt            *time.Time                                  `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
-	PeppolMessageID              *string                                     `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
-	PeppolStatus                 *string                                     `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
-	PeppolDetail                 *string                                     `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
-	PeppolSentAt                 *time.Time                                  `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
-	PeppolCheckedAt              *time.Time                                  `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
-	CreatedAt                    time.Time                                   `json:"createdAt" url:"createdAt"`
-	UpdatedAt                    time.Time                                   `json:"updatedAt" url:"updatedAt"`
+	// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+	AdvanceOrder         *InvoicesApplyAdvanceSalesResponseAdvanceOrder `json:"advanceOrder,omitempty" url:"advanceOrder,omitempty"`
+	IssuedByName         *string                                        `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
+	IssuedByTitle        *string                                        `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
+	ReceivedByName       *string                                        `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
+	ReceivedByTitle      *string                                        `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
+	Locale               *string                                        `json:"locale,omitempty" url:"locale,omitempty"`
+	RecurringInvoiceID   *string                                        `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
+	LockedAt             *time.Time                                     `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
+	LockedBy             *string                                        `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
+	PayToken             *string                                        `json:"payToken,omitempty" url:"payToken,omitempty"`
+	PayLinkEnabled       bool                                           `json:"payLinkEnabled" url:"payLinkEnabled"`
+	DebtRemindersEnabled bool                                           `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
+	EinvoiceSystem       *string                                        `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
+	EinvoiceTransport    *string                                        `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
+	EinvoiceMessageID    *string                                        `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
+	EinvoiceNumber       *string                                        `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
+	EinvoiceStatus       *string                                        `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
+	EinvoiceDetail       *string                                        `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
+	EinvoiceSentAt       *time.Time                                     `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
+	EinvoiceCheckedAt    *time.Time                                     `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
+	PeppolMessageID      *string                                        `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
+	PeppolStatus         *string                                        `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
+	PeppolDetail         *string                                        `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
+	PeppolSentAt         *time.Time                                     `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
+	PeppolCheckedAt      *time.Time                                     `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
+	CreatedAt            time.Time                                      `json:"createdAt" url:"createdAt"`
+	UpdatedAt            time.Time                                      `json:"updatedAt" url:"updatedAt"`
 	// Gross amount of an advance invoice applied to final invoices so far; null on other documents
 	AdvanceAppliedAmount *string                                       `json:"advanceAppliedAmount,omitempty" url:"advanceAppliedAmount,omitempty"`
 	Lines                []*InvoicesApplyAdvanceSalesResponseLinesItem `json:"lines" url:"lines"`
@@ -13816,6 +13839,13 @@ func (i *InvoicesApplyAdvanceSalesResponse) GetOrderNumber() *string {
 		return nil
 	}
 	return i.OrderNumber
+}
+
+func (i *InvoicesApplyAdvanceSalesResponse) GetAdvanceOrder() *InvoicesApplyAdvanceSalesResponseAdvanceOrder {
+	if i == nil {
+		return nil
+	}
+	return i.AdvanceOrder
 }
 
 func (i *InvoicesApplyAdvanceSalesResponse) GetIssuedByName() *string {
@@ -14350,6 +14380,13 @@ func (i *InvoicesApplyAdvanceSalesResponse) SetOrderNumber(orderNumber *string) 
 	i.require(invoicesApplyAdvanceSalesResponseFieldOrderNumber)
 }
 
+// SetAdvanceOrder sets the AdvanceOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesApplyAdvanceSalesResponse) SetAdvanceOrder(advanceOrder *InvoicesApplyAdvanceSalesResponseAdvanceOrder) {
+	i.AdvanceOrder = advanceOrder
+	i.require(invoicesApplyAdvanceSalesResponseFieldAdvanceOrder)
+}
+
 // SetIssuedByName sets the IssuedByName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *InvoicesApplyAdvanceSalesResponse) SetIssuedByName(issuedByName *string) {
@@ -14629,6 +14666,287 @@ func (i *InvoicesApplyAdvanceSalesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InvoicesApplyAdvanceSalesResponse) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+var (
+	invoicesApplyAdvanceSalesResponseAdvanceOrderFieldLines = big.NewInt(1 << 0)
+)
+
+type InvoicesApplyAdvanceSalesResponseAdvanceOrder struct {
+	Lines []*InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem `json:"lines" url:"lines"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrder) GetLines() []*InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem {
+	if i == nil {
+		return nil
+	}
+	return i.Lines
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrder) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrder) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetLines sets the Lines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrder) SetLines(lines []*InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) {
+	i.Lines = lines
+	i.require(invoicesApplyAdvanceSalesResponseAdvanceOrderFieldLines)
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrder) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesApplyAdvanceSalesResponseAdvanceOrder
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesApplyAdvanceSalesResponseAdvanceOrder(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrder) MarshalJSON() ([]byte, error) {
+	type embed InvoicesApplyAdvanceSalesResponseAdvanceOrder
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrder) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldDescription       = big.NewInt(1 << 0)
+	invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldUnit              = big.NewInt(1 << 1)
+	invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldQuantity          = big.NewInt(1 << 2)
+	invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat  = big.NewInt(1 << 3)
+	invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldNetAmount         = big.NewInt(1 << 4)
+	invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldVatAmount         = big.NewInt(1 << 5)
+	invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode = big.NewInt(1 << 6)
+	invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldVatRatePercent    = big.NewInt(1 << 7)
+)
+
+type InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem struct {
+	Description       string  `json:"description" url:"description"`
+	Unit              *string `json:"unit,omitempty" url:"unit,omitempty"`
+	Quantity          *string `json:"quantity,omitempty" url:"quantity,omitempty"`
+	UnitPriceExclVat  *string `json:"unitPriceExclVat,omitempty" url:"unitPriceExclVat,omitempty"`
+	NetAmount         string  `json:"netAmount" url:"netAmount"`
+	VatAmount         string  `json:"vatAmount" url:"vatAmount"`
+	VatClassifierCode *string `json:"vatClassifierCode,omitempty" url:"vatClassifierCode,omitempty"`
+	VatRatePercent    *string `json:"vatRatePercent,omitempty" url:"vatRatePercent,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) GetDescription() string {
+	if i == nil {
+		return ""
+	}
+	return i.Description
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) GetUnit() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Unit
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) GetQuantity() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Quantity
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) GetUnitPriceExclVat() *string {
+	if i == nil {
+		return nil
+	}
+	return i.UnitPriceExclVat
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) GetNetAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.NetAmount
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) GetVatAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.VatAmount
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) GetVatClassifierCode() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatClassifierCode
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) GetVatRatePercent() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatRatePercent
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) SetDescription(description string) {
+	i.Description = description
+	i.require(invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldDescription)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) SetUnit(unit *string) {
+	i.Unit = unit
+	i.require(invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldUnit)
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) SetQuantity(quantity *string) {
+	i.Quantity = quantity
+	i.require(invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldQuantity)
+}
+
+// SetUnitPriceExclVat sets the UnitPriceExclVat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) SetUnitPriceExclVat(unitPriceExclVat *string) {
+	i.UnitPriceExclVat = unitPriceExclVat
+	i.require(invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat)
+}
+
+// SetNetAmount sets the NetAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) SetNetAmount(netAmount string) {
+	i.NetAmount = netAmount
+	i.require(invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldNetAmount)
+}
+
+// SetVatAmount sets the VatAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) SetVatAmount(vatAmount string) {
+	i.VatAmount = vatAmount
+	i.require(invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldVatAmount)
+}
+
+// SetVatClassifierCode sets the VatClassifierCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) SetVatClassifierCode(vatClassifierCode *string) {
+	i.VatClassifierCode = vatClassifierCode
+	i.require(invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode)
+}
+
+// SetVatRatePercent sets the VatRatePercent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) SetVatRatePercent(vatRatePercent *string) {
+	i.VatRatePercent = vatRatePercent
+	i.require(invoicesApplyAdvanceSalesResponseAdvanceOrderLinesItemFieldVatRatePercent)
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) MarshalJSON() ([]byte, error) {
+	type embed InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesApplyAdvanceSalesResponseAdvanceOrderLinesItem) String() string {
 	if i == nil {
 		return "<nil>"
 	}
@@ -16904,6 +17222,287 @@ func (i *InvoicesCardPaymentsGetSalesResponse) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
+// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+var (
+	invoicesCreateSalesRequestAdvanceOrderFieldLines = big.NewInt(1 << 0)
+)
+
+type InvoicesCreateSalesRequestAdvanceOrder struct {
+	Lines []*InvoicesCreateSalesRequestAdvanceOrderLinesItem `json:"lines" url:"lines"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrder) GetLines() []*InvoicesCreateSalesRequestAdvanceOrderLinesItem {
+	if i == nil {
+		return nil
+	}
+	return i.Lines
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrder) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrder) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetLines sets the Lines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesRequestAdvanceOrder) SetLines(lines []*InvoicesCreateSalesRequestAdvanceOrderLinesItem) {
+	i.Lines = lines
+	i.require(invoicesCreateSalesRequestAdvanceOrderFieldLines)
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrder) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesCreateSalesRequestAdvanceOrder
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesCreateSalesRequestAdvanceOrder(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrder) MarshalJSON() ([]byte, error) {
+	type embed InvoicesCreateSalesRequestAdvanceOrder
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrder) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invoicesCreateSalesRequestAdvanceOrderLinesItemFieldDescription       = big.NewInt(1 << 0)
+	invoicesCreateSalesRequestAdvanceOrderLinesItemFieldUnit              = big.NewInt(1 << 1)
+	invoicesCreateSalesRequestAdvanceOrderLinesItemFieldQuantity          = big.NewInt(1 << 2)
+	invoicesCreateSalesRequestAdvanceOrderLinesItemFieldUnitPriceExclVat  = big.NewInt(1 << 3)
+	invoicesCreateSalesRequestAdvanceOrderLinesItemFieldNetAmount         = big.NewInt(1 << 4)
+	invoicesCreateSalesRequestAdvanceOrderLinesItemFieldVatAmount         = big.NewInt(1 << 5)
+	invoicesCreateSalesRequestAdvanceOrderLinesItemFieldVatClassifierCode = big.NewInt(1 << 6)
+	invoicesCreateSalesRequestAdvanceOrderLinesItemFieldVatRatePercent    = big.NewInt(1 << 7)
+)
+
+type InvoicesCreateSalesRequestAdvanceOrderLinesItem struct {
+	Description       string  `json:"description" url:"description"`
+	Unit              *string `json:"unit,omitempty" url:"unit,omitempty"`
+	Quantity          *string `json:"quantity,omitempty" url:"quantity,omitempty"`
+	UnitPriceExclVat  *string `json:"unitPriceExclVat,omitempty" url:"unitPriceExclVat,omitempty"`
+	NetAmount         string  `json:"netAmount" url:"netAmount"`
+	VatAmount         string  `json:"vatAmount" url:"vatAmount"`
+	VatClassifierCode *string `json:"vatClassifierCode,omitempty" url:"vatClassifierCode,omitempty"`
+	VatRatePercent    *string `json:"vatRatePercent,omitempty" url:"vatRatePercent,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) GetDescription() string {
+	if i == nil {
+		return ""
+	}
+	return i.Description
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) GetUnit() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Unit
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) GetQuantity() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Quantity
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) GetUnitPriceExclVat() *string {
+	if i == nil {
+		return nil
+	}
+	return i.UnitPriceExclVat
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) GetNetAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.NetAmount
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) GetVatAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.VatAmount
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) GetVatClassifierCode() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatClassifierCode
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) GetVatRatePercent() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatRatePercent
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) SetDescription(description string) {
+	i.Description = description
+	i.require(invoicesCreateSalesRequestAdvanceOrderLinesItemFieldDescription)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) SetUnit(unit *string) {
+	i.Unit = unit
+	i.require(invoicesCreateSalesRequestAdvanceOrderLinesItemFieldUnit)
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) SetQuantity(quantity *string) {
+	i.Quantity = quantity
+	i.require(invoicesCreateSalesRequestAdvanceOrderLinesItemFieldQuantity)
+}
+
+// SetUnitPriceExclVat sets the UnitPriceExclVat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) SetUnitPriceExclVat(unitPriceExclVat *string) {
+	i.UnitPriceExclVat = unitPriceExclVat
+	i.require(invoicesCreateSalesRequestAdvanceOrderLinesItemFieldUnitPriceExclVat)
+}
+
+// SetNetAmount sets the NetAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) SetNetAmount(netAmount string) {
+	i.NetAmount = netAmount
+	i.require(invoicesCreateSalesRequestAdvanceOrderLinesItemFieldNetAmount)
+}
+
+// SetVatAmount sets the VatAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) SetVatAmount(vatAmount string) {
+	i.VatAmount = vatAmount
+	i.require(invoicesCreateSalesRequestAdvanceOrderLinesItemFieldVatAmount)
+}
+
+// SetVatClassifierCode sets the VatClassifierCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) SetVatClassifierCode(vatClassifierCode *string) {
+	i.VatClassifierCode = vatClassifierCode
+	i.require(invoicesCreateSalesRequestAdvanceOrderLinesItemFieldVatClassifierCode)
+}
+
+// SetVatRatePercent sets the VatRatePercent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) SetVatRatePercent(vatRatePercent *string) {
+	i.VatRatePercent = vatRatePercent
+	i.require(invoicesCreateSalesRequestAdvanceOrderLinesItemFieldVatRatePercent)
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesCreateSalesRequestAdvanceOrderLinesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesCreateSalesRequestAdvanceOrderLinesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) MarshalJSON() ([]byte, error) {
+	type embed InvoicesCreateSalesRequestAdvanceOrderLinesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesCreateSalesRequestAdvanceOrderLinesItem) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
 // Where the goods or services are delivered, when not at the customer's address; it decides the state of the sales tax when `salesTaxJurisdiction` is not given.
 var (
 	invoicesCreateSalesRequestDeliveryAddressFieldStreet      = big.NewInt(1 << 0)
@@ -17974,36 +18573,37 @@ var (
 	invoicesCreateSalesResponseFieldSeriesLabel                  = big.NewInt(1 << 42)
 	invoicesCreateSalesResponseFieldDiscountPercent              = big.NewInt(1 << 43)
 	invoicesCreateSalesResponseFieldOrderNumber                  = big.NewInt(1 << 44)
-	invoicesCreateSalesResponseFieldIssuedByName                 = big.NewInt(1 << 45)
-	invoicesCreateSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 46)
-	invoicesCreateSalesResponseFieldReceivedByName               = big.NewInt(1 << 47)
-	invoicesCreateSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 48)
-	invoicesCreateSalesResponseFieldLocale                       = big.NewInt(1 << 49)
-	invoicesCreateSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 50)
-	invoicesCreateSalesResponseFieldLockedAt                     = big.NewInt(1 << 51)
-	invoicesCreateSalesResponseFieldLockedBy                     = big.NewInt(1 << 52)
-	invoicesCreateSalesResponseFieldPayToken                     = big.NewInt(1 << 53)
-	invoicesCreateSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 54)
-	invoicesCreateSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 55)
-	invoicesCreateSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 56)
-	invoicesCreateSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 57)
-	invoicesCreateSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 58)
-	invoicesCreateSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 59)
-	invoicesCreateSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 60)
-	invoicesCreateSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 61)
-	invoicesCreateSalesResponseFieldEinvoiceSentAt               = big.NewInt(1 << 62)
-	invoicesCreateSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	invoicesCreateSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	invoicesCreateSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	invoicesCreateSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	invoicesCreateSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	invoicesCreateSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	invoicesCreateSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	invoicesCreateSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	invoicesCreateSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	invoicesCreateSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	invoicesCreateSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 73)
-	invoicesCreateSalesResponseFieldWarnings                     = big.NewInt(0).Lsh(big.NewInt(1), 74)
+	invoicesCreateSalesResponseFieldAdvanceOrder                 = big.NewInt(1 << 45)
+	invoicesCreateSalesResponseFieldIssuedByName                 = big.NewInt(1 << 46)
+	invoicesCreateSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 47)
+	invoicesCreateSalesResponseFieldReceivedByName               = big.NewInt(1 << 48)
+	invoicesCreateSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 49)
+	invoicesCreateSalesResponseFieldLocale                       = big.NewInt(1 << 50)
+	invoicesCreateSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 51)
+	invoicesCreateSalesResponseFieldLockedAt                     = big.NewInt(1 << 52)
+	invoicesCreateSalesResponseFieldLockedBy                     = big.NewInt(1 << 53)
+	invoicesCreateSalesResponseFieldPayToken                     = big.NewInt(1 << 54)
+	invoicesCreateSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 55)
+	invoicesCreateSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 56)
+	invoicesCreateSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 57)
+	invoicesCreateSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 58)
+	invoicesCreateSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 59)
+	invoicesCreateSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 60)
+	invoicesCreateSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 61)
+	invoicesCreateSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 62)
+	invoicesCreateSalesResponseFieldEinvoiceSentAt               = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	invoicesCreateSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	invoicesCreateSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	invoicesCreateSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	invoicesCreateSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	invoicesCreateSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	invoicesCreateSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	invoicesCreateSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	invoicesCreateSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	invoicesCreateSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	invoicesCreateSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesCreateSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 74)
+	invoicesCreateSalesResponseFieldWarnings                     = big.NewInt(0).Lsh(big.NewInt(1), 75)
 )
 
 type InvoicesCreateSalesResponse struct {
@@ -18053,32 +18653,34 @@ type InvoicesCreateSalesResponse struct {
 	SeriesLabel                  *string                               `json:"seriesLabel,omitempty" url:"seriesLabel,omitempty"`
 	DiscountPercent              string                                `json:"discountPercent" url:"discountPercent"`
 	OrderNumber                  *string                               `json:"orderNumber,omitempty" url:"orderNumber,omitempty"`
-	IssuedByName                 *string                               `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
-	IssuedByTitle                *string                               `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
-	ReceivedByName               *string                               `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
-	ReceivedByTitle              *string                               `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
-	Locale                       *string                               `json:"locale,omitempty" url:"locale,omitempty"`
-	RecurringInvoiceID           *string                               `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
-	LockedAt                     *time.Time                            `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
-	LockedBy                     *string                               `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
-	PayToken                     *string                               `json:"payToken,omitempty" url:"payToken,omitempty"`
-	PayLinkEnabled               bool                                  `json:"payLinkEnabled" url:"payLinkEnabled"`
-	DebtRemindersEnabled         bool                                  `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
-	EinvoiceSystem               *string                               `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
-	EinvoiceTransport            *string                               `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
-	EinvoiceMessageID            *string                               `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
-	EinvoiceNumber               *string                               `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
-	EinvoiceStatus               *string                               `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
-	EinvoiceDetail               *string                               `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
-	EinvoiceSentAt               *time.Time                            `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
-	EinvoiceCheckedAt            *time.Time                            `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
-	PeppolMessageID              *string                               `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
-	PeppolStatus                 *string                               `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
-	PeppolDetail                 *string                               `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
-	PeppolSentAt                 *time.Time                            `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
-	PeppolCheckedAt              *time.Time                            `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
-	CreatedAt                    time.Time                             `json:"createdAt" url:"createdAt"`
-	UpdatedAt                    time.Time                             `json:"updatedAt" url:"updatedAt"`
+	// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+	AdvanceOrder         *InvoicesCreateSalesResponseAdvanceOrder `json:"advanceOrder,omitempty" url:"advanceOrder,omitempty"`
+	IssuedByName         *string                                  `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
+	IssuedByTitle        *string                                  `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
+	ReceivedByName       *string                                  `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
+	ReceivedByTitle      *string                                  `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
+	Locale               *string                                  `json:"locale,omitempty" url:"locale,omitempty"`
+	RecurringInvoiceID   *string                                  `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
+	LockedAt             *time.Time                               `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
+	LockedBy             *string                                  `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
+	PayToken             *string                                  `json:"payToken,omitempty" url:"payToken,omitempty"`
+	PayLinkEnabled       bool                                     `json:"payLinkEnabled" url:"payLinkEnabled"`
+	DebtRemindersEnabled bool                                     `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
+	EinvoiceSystem       *string                                  `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
+	EinvoiceTransport    *string                                  `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
+	EinvoiceMessageID    *string                                  `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
+	EinvoiceNumber       *string                                  `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
+	EinvoiceStatus       *string                                  `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
+	EinvoiceDetail       *string                                  `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
+	EinvoiceSentAt       *time.Time                               `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
+	EinvoiceCheckedAt    *time.Time                               `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
+	PeppolMessageID      *string                                  `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
+	PeppolStatus         *string                                  `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
+	PeppolDetail         *string                                  `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
+	PeppolSentAt         *time.Time                               `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
+	PeppolCheckedAt      *time.Time                               `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
+	CreatedAt            time.Time                                `json:"createdAt" url:"createdAt"`
+	UpdatedAt            time.Time                                `json:"updatedAt" url:"updatedAt"`
 	// Gross amount of an advance invoice applied to final invoices so far; null on other documents
 	AdvanceAppliedAmount *string                                    `json:"advanceAppliedAmount,omitempty" url:"advanceAppliedAmount,omitempty"`
 	Lines                []*InvoicesCreateSalesResponseLinesItem    `json:"lines" url:"lines"`
@@ -18405,6 +19007,13 @@ func (i *InvoicesCreateSalesResponse) GetOrderNumber() *string {
 		return nil
 	}
 	return i.OrderNumber
+}
+
+func (i *InvoicesCreateSalesResponse) GetAdvanceOrder() *InvoicesCreateSalesResponseAdvanceOrder {
+	if i == nil {
+		return nil
+	}
+	return i.AdvanceOrder
 }
 
 func (i *InvoicesCreateSalesResponse) GetIssuedByName() *string {
@@ -18946,6 +19555,13 @@ func (i *InvoicesCreateSalesResponse) SetOrderNumber(orderNumber *string) {
 	i.require(invoicesCreateSalesResponseFieldOrderNumber)
 }
 
+// SetAdvanceOrder sets the AdvanceOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesResponse) SetAdvanceOrder(advanceOrder *InvoicesCreateSalesResponseAdvanceOrder) {
+	i.AdvanceOrder = advanceOrder
+	i.require(invoicesCreateSalesResponseFieldAdvanceOrder)
+}
+
 // SetIssuedByName sets the IssuedByName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *InvoicesCreateSalesResponse) SetIssuedByName(issuedByName *string) {
@@ -19232,6 +19848,287 @@ func (i *InvoicesCreateSalesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InvoicesCreateSalesResponse) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+var (
+	invoicesCreateSalesResponseAdvanceOrderFieldLines = big.NewInt(1 << 0)
+)
+
+type InvoicesCreateSalesResponseAdvanceOrder struct {
+	Lines []*InvoicesCreateSalesResponseAdvanceOrderLinesItem `json:"lines" url:"lines"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrder) GetLines() []*InvoicesCreateSalesResponseAdvanceOrderLinesItem {
+	if i == nil {
+		return nil
+	}
+	return i.Lines
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrder) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrder) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetLines sets the Lines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesResponseAdvanceOrder) SetLines(lines []*InvoicesCreateSalesResponseAdvanceOrderLinesItem) {
+	i.Lines = lines
+	i.require(invoicesCreateSalesResponseAdvanceOrderFieldLines)
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrder) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesCreateSalesResponseAdvanceOrder
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesCreateSalesResponseAdvanceOrder(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrder) MarshalJSON() ([]byte, error) {
+	type embed InvoicesCreateSalesResponseAdvanceOrder
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrder) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invoicesCreateSalesResponseAdvanceOrderLinesItemFieldDescription       = big.NewInt(1 << 0)
+	invoicesCreateSalesResponseAdvanceOrderLinesItemFieldUnit              = big.NewInt(1 << 1)
+	invoicesCreateSalesResponseAdvanceOrderLinesItemFieldQuantity          = big.NewInt(1 << 2)
+	invoicesCreateSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat  = big.NewInt(1 << 3)
+	invoicesCreateSalesResponseAdvanceOrderLinesItemFieldNetAmount         = big.NewInt(1 << 4)
+	invoicesCreateSalesResponseAdvanceOrderLinesItemFieldVatAmount         = big.NewInt(1 << 5)
+	invoicesCreateSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode = big.NewInt(1 << 6)
+	invoicesCreateSalesResponseAdvanceOrderLinesItemFieldVatRatePercent    = big.NewInt(1 << 7)
+)
+
+type InvoicesCreateSalesResponseAdvanceOrderLinesItem struct {
+	Description       string  `json:"description" url:"description"`
+	Unit              *string `json:"unit,omitempty" url:"unit,omitempty"`
+	Quantity          *string `json:"quantity,omitempty" url:"quantity,omitempty"`
+	UnitPriceExclVat  *string `json:"unitPriceExclVat,omitempty" url:"unitPriceExclVat,omitempty"`
+	NetAmount         string  `json:"netAmount" url:"netAmount"`
+	VatAmount         string  `json:"vatAmount" url:"vatAmount"`
+	VatClassifierCode *string `json:"vatClassifierCode,omitempty" url:"vatClassifierCode,omitempty"`
+	VatRatePercent    *string `json:"vatRatePercent,omitempty" url:"vatRatePercent,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) GetDescription() string {
+	if i == nil {
+		return ""
+	}
+	return i.Description
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) GetUnit() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Unit
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) GetQuantity() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Quantity
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) GetUnitPriceExclVat() *string {
+	if i == nil {
+		return nil
+	}
+	return i.UnitPriceExclVat
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) GetNetAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.NetAmount
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) GetVatAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.VatAmount
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) GetVatClassifierCode() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatClassifierCode
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) GetVatRatePercent() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatRatePercent
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) SetDescription(description string) {
+	i.Description = description
+	i.require(invoicesCreateSalesResponseAdvanceOrderLinesItemFieldDescription)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) SetUnit(unit *string) {
+	i.Unit = unit
+	i.require(invoicesCreateSalesResponseAdvanceOrderLinesItemFieldUnit)
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) SetQuantity(quantity *string) {
+	i.Quantity = quantity
+	i.require(invoicesCreateSalesResponseAdvanceOrderLinesItemFieldQuantity)
+}
+
+// SetUnitPriceExclVat sets the UnitPriceExclVat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) SetUnitPriceExclVat(unitPriceExclVat *string) {
+	i.UnitPriceExclVat = unitPriceExclVat
+	i.require(invoicesCreateSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat)
+}
+
+// SetNetAmount sets the NetAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) SetNetAmount(netAmount string) {
+	i.NetAmount = netAmount
+	i.require(invoicesCreateSalesResponseAdvanceOrderLinesItemFieldNetAmount)
+}
+
+// SetVatAmount sets the VatAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) SetVatAmount(vatAmount string) {
+	i.VatAmount = vatAmount
+	i.require(invoicesCreateSalesResponseAdvanceOrderLinesItemFieldVatAmount)
+}
+
+// SetVatClassifierCode sets the VatClassifierCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) SetVatClassifierCode(vatClassifierCode *string) {
+	i.VatClassifierCode = vatClassifierCode
+	i.require(invoicesCreateSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode)
+}
+
+// SetVatRatePercent sets the VatRatePercent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) SetVatRatePercent(vatRatePercent *string) {
+	i.VatRatePercent = vatRatePercent
+	i.require(invoicesCreateSalesResponseAdvanceOrderLinesItemFieldVatRatePercent)
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesCreateSalesResponseAdvanceOrderLinesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesCreateSalesResponseAdvanceOrderLinesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) MarshalJSON() ([]byte, error) {
+	type embed InvoicesCreateSalesResponseAdvanceOrderLinesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesCreateSalesResponseAdvanceOrderLinesItem) String() string {
 	if i == nil {
 		return "<nil>"
 	}
@@ -22087,35 +22984,36 @@ var (
 	invoicesGetSalesResponseFieldSeriesLabel                  = big.NewInt(1 << 42)
 	invoicesGetSalesResponseFieldDiscountPercent              = big.NewInt(1 << 43)
 	invoicesGetSalesResponseFieldOrderNumber                  = big.NewInt(1 << 44)
-	invoicesGetSalesResponseFieldIssuedByName                 = big.NewInt(1 << 45)
-	invoicesGetSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 46)
-	invoicesGetSalesResponseFieldReceivedByName               = big.NewInt(1 << 47)
-	invoicesGetSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 48)
-	invoicesGetSalesResponseFieldLocale                       = big.NewInt(1 << 49)
-	invoicesGetSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 50)
-	invoicesGetSalesResponseFieldLockedAt                     = big.NewInt(1 << 51)
-	invoicesGetSalesResponseFieldLockedBy                     = big.NewInt(1 << 52)
-	invoicesGetSalesResponseFieldPayToken                     = big.NewInt(1 << 53)
-	invoicesGetSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 54)
-	invoicesGetSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 55)
-	invoicesGetSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 56)
-	invoicesGetSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 57)
-	invoicesGetSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 58)
-	invoicesGetSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 59)
-	invoicesGetSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 60)
-	invoicesGetSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 61)
-	invoicesGetSalesResponseFieldEinvoiceSentAt               = big.NewInt(1 << 62)
-	invoicesGetSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	invoicesGetSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	invoicesGetSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	invoicesGetSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	invoicesGetSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	invoicesGetSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	invoicesGetSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	invoicesGetSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	invoicesGetSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	invoicesGetSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	invoicesGetSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesGetSalesResponseFieldAdvanceOrder                 = big.NewInt(1 << 45)
+	invoicesGetSalesResponseFieldIssuedByName                 = big.NewInt(1 << 46)
+	invoicesGetSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 47)
+	invoicesGetSalesResponseFieldReceivedByName               = big.NewInt(1 << 48)
+	invoicesGetSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 49)
+	invoicesGetSalesResponseFieldLocale                       = big.NewInt(1 << 50)
+	invoicesGetSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 51)
+	invoicesGetSalesResponseFieldLockedAt                     = big.NewInt(1 << 52)
+	invoicesGetSalesResponseFieldLockedBy                     = big.NewInt(1 << 53)
+	invoicesGetSalesResponseFieldPayToken                     = big.NewInt(1 << 54)
+	invoicesGetSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 55)
+	invoicesGetSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 56)
+	invoicesGetSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 57)
+	invoicesGetSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 58)
+	invoicesGetSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 59)
+	invoicesGetSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 60)
+	invoicesGetSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 61)
+	invoicesGetSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 62)
+	invoicesGetSalesResponseFieldEinvoiceSentAt               = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	invoicesGetSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	invoicesGetSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	invoicesGetSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	invoicesGetSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	invoicesGetSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	invoicesGetSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	invoicesGetSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	invoicesGetSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	invoicesGetSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	invoicesGetSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesGetSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 74)
 )
 
 type InvoicesGetSalesResponse struct {
@@ -22165,32 +23063,34 @@ type InvoicesGetSalesResponse struct {
 	SeriesLabel                  *string                            `json:"seriesLabel,omitempty" url:"seriesLabel,omitempty"`
 	DiscountPercent              string                             `json:"discountPercent" url:"discountPercent"`
 	OrderNumber                  *string                            `json:"orderNumber,omitempty" url:"orderNumber,omitempty"`
-	IssuedByName                 *string                            `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
-	IssuedByTitle                *string                            `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
-	ReceivedByName               *string                            `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
-	ReceivedByTitle              *string                            `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
-	Locale                       *string                            `json:"locale,omitempty" url:"locale,omitempty"`
-	RecurringInvoiceID           *string                            `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
-	LockedAt                     *time.Time                         `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
-	LockedBy                     *string                            `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
-	PayToken                     *string                            `json:"payToken,omitempty" url:"payToken,omitempty"`
-	PayLinkEnabled               bool                               `json:"payLinkEnabled" url:"payLinkEnabled"`
-	DebtRemindersEnabled         bool                               `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
-	EinvoiceSystem               *string                            `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
-	EinvoiceTransport            *string                            `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
-	EinvoiceMessageID            *string                            `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
-	EinvoiceNumber               *string                            `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
-	EinvoiceStatus               *string                            `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
-	EinvoiceDetail               *string                            `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
-	EinvoiceSentAt               *time.Time                         `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
-	EinvoiceCheckedAt            *time.Time                         `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
-	PeppolMessageID              *string                            `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
-	PeppolStatus                 *string                            `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
-	PeppolDetail                 *string                            `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
-	PeppolSentAt                 *time.Time                         `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
-	PeppolCheckedAt              *time.Time                         `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
-	CreatedAt                    time.Time                          `json:"createdAt" url:"createdAt"`
-	UpdatedAt                    time.Time                          `json:"updatedAt" url:"updatedAt"`
+	// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+	AdvanceOrder         *InvoicesGetSalesResponseAdvanceOrder `json:"advanceOrder,omitempty" url:"advanceOrder,omitempty"`
+	IssuedByName         *string                               `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
+	IssuedByTitle        *string                               `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
+	ReceivedByName       *string                               `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
+	ReceivedByTitle      *string                               `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
+	Locale               *string                               `json:"locale,omitempty" url:"locale,omitempty"`
+	RecurringInvoiceID   *string                               `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
+	LockedAt             *time.Time                            `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
+	LockedBy             *string                               `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
+	PayToken             *string                               `json:"payToken,omitempty" url:"payToken,omitempty"`
+	PayLinkEnabled       bool                                  `json:"payLinkEnabled" url:"payLinkEnabled"`
+	DebtRemindersEnabled bool                                  `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
+	EinvoiceSystem       *string                               `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
+	EinvoiceTransport    *string                               `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
+	EinvoiceMessageID    *string                               `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
+	EinvoiceNumber       *string                               `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
+	EinvoiceStatus       *string                               `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
+	EinvoiceDetail       *string                               `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
+	EinvoiceSentAt       *time.Time                            `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
+	EinvoiceCheckedAt    *time.Time                            `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
+	PeppolMessageID      *string                               `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
+	PeppolStatus         *string                               `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
+	PeppolDetail         *string                               `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
+	PeppolSentAt         *time.Time                            `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
+	PeppolCheckedAt      *time.Time                            `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
+	CreatedAt            time.Time                             `json:"createdAt" url:"createdAt"`
+	UpdatedAt            time.Time                             `json:"updatedAt" url:"updatedAt"`
 	// Gross amount of an advance invoice applied to final invoices so far; null on other documents
 	AdvanceAppliedAmount *string                              `json:"advanceAppliedAmount,omitempty" url:"advanceAppliedAmount,omitempty"`
 	Lines                []*InvoicesGetSalesResponseLinesItem `json:"lines" url:"lines"`
@@ -22516,6 +23416,13 @@ func (i *InvoicesGetSalesResponse) GetOrderNumber() *string {
 		return nil
 	}
 	return i.OrderNumber
+}
+
+func (i *InvoicesGetSalesResponse) GetAdvanceOrder() *InvoicesGetSalesResponseAdvanceOrder {
+	if i == nil {
+		return nil
+	}
+	return i.AdvanceOrder
 }
 
 func (i *InvoicesGetSalesResponse) GetIssuedByName() *string {
@@ -23050,6 +23957,13 @@ func (i *InvoicesGetSalesResponse) SetOrderNumber(orderNumber *string) {
 	i.require(invoicesGetSalesResponseFieldOrderNumber)
 }
 
+// SetAdvanceOrder sets the AdvanceOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesGetSalesResponse) SetAdvanceOrder(advanceOrder *InvoicesGetSalesResponseAdvanceOrder) {
+	i.AdvanceOrder = advanceOrder
+	i.require(invoicesGetSalesResponseFieldAdvanceOrder)
+}
+
 // SetIssuedByName sets the IssuedByName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *InvoicesGetSalesResponse) SetIssuedByName(issuedByName *string) {
@@ -23329,6 +24243,287 @@ func (i *InvoicesGetSalesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InvoicesGetSalesResponse) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+var (
+	invoicesGetSalesResponseAdvanceOrderFieldLines = big.NewInt(1 << 0)
+)
+
+type InvoicesGetSalesResponseAdvanceOrder struct {
+	Lines []*InvoicesGetSalesResponseAdvanceOrderLinesItem `json:"lines" url:"lines"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrder) GetLines() []*InvoicesGetSalesResponseAdvanceOrderLinesItem {
+	if i == nil {
+		return nil
+	}
+	return i.Lines
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrder) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrder) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetLines sets the Lines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesGetSalesResponseAdvanceOrder) SetLines(lines []*InvoicesGetSalesResponseAdvanceOrderLinesItem) {
+	i.Lines = lines
+	i.require(invoicesGetSalesResponseAdvanceOrderFieldLines)
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrder) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesGetSalesResponseAdvanceOrder
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesGetSalesResponseAdvanceOrder(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrder) MarshalJSON() ([]byte, error) {
+	type embed InvoicesGetSalesResponseAdvanceOrder
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrder) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invoicesGetSalesResponseAdvanceOrderLinesItemFieldDescription       = big.NewInt(1 << 0)
+	invoicesGetSalesResponseAdvanceOrderLinesItemFieldUnit              = big.NewInt(1 << 1)
+	invoicesGetSalesResponseAdvanceOrderLinesItemFieldQuantity          = big.NewInt(1 << 2)
+	invoicesGetSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat  = big.NewInt(1 << 3)
+	invoicesGetSalesResponseAdvanceOrderLinesItemFieldNetAmount         = big.NewInt(1 << 4)
+	invoicesGetSalesResponseAdvanceOrderLinesItemFieldVatAmount         = big.NewInt(1 << 5)
+	invoicesGetSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode = big.NewInt(1 << 6)
+	invoicesGetSalesResponseAdvanceOrderLinesItemFieldVatRatePercent    = big.NewInt(1 << 7)
+)
+
+type InvoicesGetSalesResponseAdvanceOrderLinesItem struct {
+	Description       string  `json:"description" url:"description"`
+	Unit              *string `json:"unit,omitempty" url:"unit,omitempty"`
+	Quantity          *string `json:"quantity,omitempty" url:"quantity,omitempty"`
+	UnitPriceExclVat  *string `json:"unitPriceExclVat,omitempty" url:"unitPriceExclVat,omitempty"`
+	NetAmount         string  `json:"netAmount" url:"netAmount"`
+	VatAmount         string  `json:"vatAmount" url:"vatAmount"`
+	VatClassifierCode *string `json:"vatClassifierCode,omitempty" url:"vatClassifierCode,omitempty"`
+	VatRatePercent    *string `json:"vatRatePercent,omitempty" url:"vatRatePercent,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) GetDescription() string {
+	if i == nil {
+		return ""
+	}
+	return i.Description
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) GetUnit() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Unit
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) GetQuantity() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Quantity
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) GetUnitPriceExclVat() *string {
+	if i == nil {
+		return nil
+	}
+	return i.UnitPriceExclVat
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) GetNetAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.NetAmount
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) GetVatAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.VatAmount
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) GetVatClassifierCode() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatClassifierCode
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) GetVatRatePercent() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatRatePercent
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) SetDescription(description string) {
+	i.Description = description
+	i.require(invoicesGetSalesResponseAdvanceOrderLinesItemFieldDescription)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) SetUnit(unit *string) {
+	i.Unit = unit
+	i.require(invoicesGetSalesResponseAdvanceOrderLinesItemFieldUnit)
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) SetQuantity(quantity *string) {
+	i.Quantity = quantity
+	i.require(invoicesGetSalesResponseAdvanceOrderLinesItemFieldQuantity)
+}
+
+// SetUnitPriceExclVat sets the UnitPriceExclVat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) SetUnitPriceExclVat(unitPriceExclVat *string) {
+	i.UnitPriceExclVat = unitPriceExclVat
+	i.require(invoicesGetSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat)
+}
+
+// SetNetAmount sets the NetAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) SetNetAmount(netAmount string) {
+	i.NetAmount = netAmount
+	i.require(invoicesGetSalesResponseAdvanceOrderLinesItemFieldNetAmount)
+}
+
+// SetVatAmount sets the VatAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) SetVatAmount(vatAmount string) {
+	i.VatAmount = vatAmount
+	i.require(invoicesGetSalesResponseAdvanceOrderLinesItemFieldVatAmount)
+}
+
+// SetVatClassifierCode sets the VatClassifierCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) SetVatClassifierCode(vatClassifierCode *string) {
+	i.VatClassifierCode = vatClassifierCode
+	i.require(invoicesGetSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode)
+}
+
+// SetVatRatePercent sets the VatRatePercent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) SetVatRatePercent(vatRatePercent *string) {
+	i.VatRatePercent = vatRatePercent
+	i.require(invoicesGetSalesResponseAdvanceOrderLinesItemFieldVatRatePercent)
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesGetSalesResponseAdvanceOrderLinesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesGetSalesResponseAdvanceOrderLinesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) MarshalJSON() ([]byte, error) {
+	type embed InvoicesGetSalesResponseAdvanceOrderLinesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesGetSalesResponseAdvanceOrderLinesItem) String() string {
 	if i == nil {
 		return "<nil>"
 	}
@@ -25334,36 +26529,37 @@ var (
 	invoicesIssueSalesResponseFieldSeriesLabel                  = big.NewInt(1 << 42)
 	invoicesIssueSalesResponseFieldDiscountPercent              = big.NewInt(1 << 43)
 	invoicesIssueSalesResponseFieldOrderNumber                  = big.NewInt(1 << 44)
-	invoicesIssueSalesResponseFieldIssuedByName                 = big.NewInt(1 << 45)
-	invoicesIssueSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 46)
-	invoicesIssueSalesResponseFieldReceivedByName               = big.NewInt(1 << 47)
-	invoicesIssueSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 48)
-	invoicesIssueSalesResponseFieldLocale                       = big.NewInt(1 << 49)
-	invoicesIssueSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 50)
-	invoicesIssueSalesResponseFieldLockedAt                     = big.NewInt(1 << 51)
-	invoicesIssueSalesResponseFieldLockedBy                     = big.NewInt(1 << 52)
-	invoicesIssueSalesResponseFieldPayToken                     = big.NewInt(1 << 53)
-	invoicesIssueSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 54)
-	invoicesIssueSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 55)
-	invoicesIssueSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 56)
-	invoicesIssueSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 57)
-	invoicesIssueSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 58)
-	invoicesIssueSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 59)
-	invoicesIssueSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 60)
-	invoicesIssueSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 61)
-	invoicesIssueSalesResponseFieldEinvoiceSentAt               = big.NewInt(1 << 62)
-	invoicesIssueSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	invoicesIssueSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	invoicesIssueSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	invoicesIssueSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	invoicesIssueSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	invoicesIssueSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	invoicesIssueSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	invoicesIssueSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	invoicesIssueSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	invoicesIssueSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	invoicesIssueSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 73)
-	invoicesIssueSalesResponseFieldWarnings                     = big.NewInt(0).Lsh(big.NewInt(1), 74)
+	invoicesIssueSalesResponseFieldAdvanceOrder                 = big.NewInt(1 << 45)
+	invoicesIssueSalesResponseFieldIssuedByName                 = big.NewInt(1 << 46)
+	invoicesIssueSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 47)
+	invoicesIssueSalesResponseFieldReceivedByName               = big.NewInt(1 << 48)
+	invoicesIssueSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 49)
+	invoicesIssueSalesResponseFieldLocale                       = big.NewInt(1 << 50)
+	invoicesIssueSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 51)
+	invoicesIssueSalesResponseFieldLockedAt                     = big.NewInt(1 << 52)
+	invoicesIssueSalesResponseFieldLockedBy                     = big.NewInt(1 << 53)
+	invoicesIssueSalesResponseFieldPayToken                     = big.NewInt(1 << 54)
+	invoicesIssueSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 55)
+	invoicesIssueSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 56)
+	invoicesIssueSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 57)
+	invoicesIssueSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 58)
+	invoicesIssueSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 59)
+	invoicesIssueSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 60)
+	invoicesIssueSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 61)
+	invoicesIssueSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 62)
+	invoicesIssueSalesResponseFieldEinvoiceSentAt               = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	invoicesIssueSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	invoicesIssueSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	invoicesIssueSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	invoicesIssueSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	invoicesIssueSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	invoicesIssueSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	invoicesIssueSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	invoicesIssueSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	invoicesIssueSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	invoicesIssueSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesIssueSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 74)
+	invoicesIssueSalesResponseFieldWarnings                     = big.NewInt(0).Lsh(big.NewInt(1), 75)
 )
 
 type InvoicesIssueSalesResponse struct {
@@ -25413,32 +26609,34 @@ type InvoicesIssueSalesResponse struct {
 	SeriesLabel                  *string                              `json:"seriesLabel,omitempty" url:"seriesLabel,omitempty"`
 	DiscountPercent              string                               `json:"discountPercent" url:"discountPercent"`
 	OrderNumber                  *string                              `json:"orderNumber,omitempty" url:"orderNumber,omitempty"`
-	IssuedByName                 *string                              `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
-	IssuedByTitle                *string                              `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
-	ReceivedByName               *string                              `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
-	ReceivedByTitle              *string                              `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
-	Locale                       *string                              `json:"locale,omitempty" url:"locale,omitempty"`
-	RecurringInvoiceID           *string                              `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
-	LockedAt                     *time.Time                           `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
-	LockedBy                     *string                              `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
-	PayToken                     *string                              `json:"payToken,omitempty" url:"payToken,omitempty"`
-	PayLinkEnabled               bool                                 `json:"payLinkEnabled" url:"payLinkEnabled"`
-	DebtRemindersEnabled         bool                                 `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
-	EinvoiceSystem               *string                              `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
-	EinvoiceTransport            *string                              `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
-	EinvoiceMessageID            *string                              `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
-	EinvoiceNumber               *string                              `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
-	EinvoiceStatus               *string                              `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
-	EinvoiceDetail               *string                              `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
-	EinvoiceSentAt               *time.Time                           `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
-	EinvoiceCheckedAt            *time.Time                           `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
-	PeppolMessageID              *string                              `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
-	PeppolStatus                 *string                              `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
-	PeppolDetail                 *string                              `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
-	PeppolSentAt                 *time.Time                           `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
-	PeppolCheckedAt              *time.Time                           `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
-	CreatedAt                    time.Time                            `json:"createdAt" url:"createdAt"`
-	UpdatedAt                    time.Time                            `json:"updatedAt" url:"updatedAt"`
+	// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+	AdvanceOrder         *InvoicesIssueSalesResponseAdvanceOrder `json:"advanceOrder,omitempty" url:"advanceOrder,omitempty"`
+	IssuedByName         *string                                 `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
+	IssuedByTitle        *string                                 `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
+	ReceivedByName       *string                                 `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
+	ReceivedByTitle      *string                                 `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
+	Locale               *string                                 `json:"locale,omitempty" url:"locale,omitempty"`
+	RecurringInvoiceID   *string                                 `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
+	LockedAt             *time.Time                              `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
+	LockedBy             *string                                 `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
+	PayToken             *string                                 `json:"payToken,omitempty" url:"payToken,omitempty"`
+	PayLinkEnabled       bool                                    `json:"payLinkEnabled" url:"payLinkEnabled"`
+	DebtRemindersEnabled bool                                    `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
+	EinvoiceSystem       *string                                 `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
+	EinvoiceTransport    *string                                 `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
+	EinvoiceMessageID    *string                                 `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
+	EinvoiceNumber       *string                                 `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
+	EinvoiceStatus       *string                                 `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
+	EinvoiceDetail       *string                                 `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
+	EinvoiceSentAt       *time.Time                              `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
+	EinvoiceCheckedAt    *time.Time                              `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
+	PeppolMessageID      *string                                 `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
+	PeppolStatus         *string                                 `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
+	PeppolDetail         *string                                 `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
+	PeppolSentAt         *time.Time                              `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
+	PeppolCheckedAt      *time.Time                              `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
+	CreatedAt            time.Time                               `json:"createdAt" url:"createdAt"`
+	UpdatedAt            time.Time                               `json:"updatedAt" url:"updatedAt"`
 	// Gross amount of an advance invoice applied to final invoices so far; null on other documents
 	AdvanceAppliedAmount *string                                   `json:"advanceAppliedAmount,omitempty" url:"advanceAppliedAmount,omitempty"`
 	Lines                []*InvoicesIssueSalesResponseLinesItem    `json:"lines" url:"lines"`
@@ -25765,6 +26963,13 @@ func (i *InvoicesIssueSalesResponse) GetOrderNumber() *string {
 		return nil
 	}
 	return i.OrderNumber
+}
+
+func (i *InvoicesIssueSalesResponse) GetAdvanceOrder() *InvoicesIssueSalesResponseAdvanceOrder {
+	if i == nil {
+		return nil
+	}
+	return i.AdvanceOrder
 }
 
 func (i *InvoicesIssueSalesResponse) GetIssuedByName() *string {
@@ -26306,6 +27511,13 @@ func (i *InvoicesIssueSalesResponse) SetOrderNumber(orderNumber *string) {
 	i.require(invoicesIssueSalesResponseFieldOrderNumber)
 }
 
+// SetAdvanceOrder sets the AdvanceOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesIssueSalesResponse) SetAdvanceOrder(advanceOrder *InvoicesIssueSalesResponseAdvanceOrder) {
+	i.AdvanceOrder = advanceOrder
+	i.require(invoicesIssueSalesResponseFieldAdvanceOrder)
+}
+
 // SetIssuedByName sets the IssuedByName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *InvoicesIssueSalesResponse) SetIssuedByName(issuedByName *string) {
@@ -26592,6 +27804,287 @@ func (i *InvoicesIssueSalesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InvoicesIssueSalesResponse) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+var (
+	invoicesIssueSalesResponseAdvanceOrderFieldLines = big.NewInt(1 << 0)
+)
+
+type InvoicesIssueSalesResponseAdvanceOrder struct {
+	Lines []*InvoicesIssueSalesResponseAdvanceOrderLinesItem `json:"lines" url:"lines"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrder) GetLines() []*InvoicesIssueSalesResponseAdvanceOrderLinesItem {
+	if i == nil {
+		return nil
+	}
+	return i.Lines
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrder) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrder) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetLines sets the Lines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesIssueSalesResponseAdvanceOrder) SetLines(lines []*InvoicesIssueSalesResponseAdvanceOrderLinesItem) {
+	i.Lines = lines
+	i.require(invoicesIssueSalesResponseAdvanceOrderFieldLines)
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrder) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesIssueSalesResponseAdvanceOrder
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesIssueSalesResponseAdvanceOrder(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrder) MarshalJSON() ([]byte, error) {
+	type embed InvoicesIssueSalesResponseAdvanceOrder
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrder) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invoicesIssueSalesResponseAdvanceOrderLinesItemFieldDescription       = big.NewInt(1 << 0)
+	invoicesIssueSalesResponseAdvanceOrderLinesItemFieldUnit              = big.NewInt(1 << 1)
+	invoicesIssueSalesResponseAdvanceOrderLinesItemFieldQuantity          = big.NewInt(1 << 2)
+	invoicesIssueSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat  = big.NewInt(1 << 3)
+	invoicesIssueSalesResponseAdvanceOrderLinesItemFieldNetAmount         = big.NewInt(1 << 4)
+	invoicesIssueSalesResponseAdvanceOrderLinesItemFieldVatAmount         = big.NewInt(1 << 5)
+	invoicesIssueSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode = big.NewInt(1 << 6)
+	invoicesIssueSalesResponseAdvanceOrderLinesItemFieldVatRatePercent    = big.NewInt(1 << 7)
+)
+
+type InvoicesIssueSalesResponseAdvanceOrderLinesItem struct {
+	Description       string  `json:"description" url:"description"`
+	Unit              *string `json:"unit,omitempty" url:"unit,omitempty"`
+	Quantity          *string `json:"quantity,omitempty" url:"quantity,omitempty"`
+	UnitPriceExclVat  *string `json:"unitPriceExclVat,omitempty" url:"unitPriceExclVat,omitempty"`
+	NetAmount         string  `json:"netAmount" url:"netAmount"`
+	VatAmount         string  `json:"vatAmount" url:"vatAmount"`
+	VatClassifierCode *string `json:"vatClassifierCode,omitempty" url:"vatClassifierCode,omitempty"`
+	VatRatePercent    *string `json:"vatRatePercent,omitempty" url:"vatRatePercent,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) GetDescription() string {
+	if i == nil {
+		return ""
+	}
+	return i.Description
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) GetUnit() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Unit
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) GetQuantity() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Quantity
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) GetUnitPriceExclVat() *string {
+	if i == nil {
+		return nil
+	}
+	return i.UnitPriceExclVat
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) GetNetAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.NetAmount
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) GetVatAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.VatAmount
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) GetVatClassifierCode() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatClassifierCode
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) GetVatRatePercent() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatRatePercent
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) SetDescription(description string) {
+	i.Description = description
+	i.require(invoicesIssueSalesResponseAdvanceOrderLinesItemFieldDescription)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) SetUnit(unit *string) {
+	i.Unit = unit
+	i.require(invoicesIssueSalesResponseAdvanceOrderLinesItemFieldUnit)
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) SetQuantity(quantity *string) {
+	i.Quantity = quantity
+	i.require(invoicesIssueSalesResponseAdvanceOrderLinesItemFieldQuantity)
+}
+
+// SetUnitPriceExclVat sets the UnitPriceExclVat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) SetUnitPriceExclVat(unitPriceExclVat *string) {
+	i.UnitPriceExclVat = unitPriceExclVat
+	i.require(invoicesIssueSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat)
+}
+
+// SetNetAmount sets the NetAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) SetNetAmount(netAmount string) {
+	i.NetAmount = netAmount
+	i.require(invoicesIssueSalesResponseAdvanceOrderLinesItemFieldNetAmount)
+}
+
+// SetVatAmount sets the VatAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) SetVatAmount(vatAmount string) {
+	i.VatAmount = vatAmount
+	i.require(invoicesIssueSalesResponseAdvanceOrderLinesItemFieldVatAmount)
+}
+
+// SetVatClassifierCode sets the VatClassifierCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) SetVatClassifierCode(vatClassifierCode *string) {
+	i.VatClassifierCode = vatClassifierCode
+	i.require(invoicesIssueSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode)
+}
+
+// SetVatRatePercent sets the VatRatePercent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) SetVatRatePercent(vatRatePercent *string) {
+	i.VatRatePercent = vatRatePercent
+	i.require(invoicesIssueSalesResponseAdvanceOrderLinesItemFieldVatRatePercent)
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesIssueSalesResponseAdvanceOrderLinesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesIssueSalesResponseAdvanceOrderLinesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) MarshalJSON() ([]byte, error) {
+	type embed InvoicesIssueSalesResponseAdvanceOrderLinesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesIssueSalesResponseAdvanceOrderLinesItem) String() string {
 	if i == nil {
 		return "<nil>"
 	}
@@ -29316,34 +30809,35 @@ var (
 	invoicesListSalesResponseRowsItemFieldSeriesLabel                  = big.NewInt(1 << 42)
 	invoicesListSalesResponseRowsItemFieldDiscountPercent              = big.NewInt(1 << 43)
 	invoicesListSalesResponseRowsItemFieldOrderNumber                  = big.NewInt(1 << 44)
-	invoicesListSalesResponseRowsItemFieldIssuedByName                 = big.NewInt(1 << 45)
-	invoicesListSalesResponseRowsItemFieldIssuedByTitle                = big.NewInt(1 << 46)
-	invoicesListSalesResponseRowsItemFieldReceivedByName               = big.NewInt(1 << 47)
-	invoicesListSalesResponseRowsItemFieldReceivedByTitle              = big.NewInt(1 << 48)
-	invoicesListSalesResponseRowsItemFieldLocale                       = big.NewInt(1 << 49)
-	invoicesListSalesResponseRowsItemFieldRecurringInvoiceID           = big.NewInt(1 << 50)
-	invoicesListSalesResponseRowsItemFieldLockedAt                     = big.NewInt(1 << 51)
-	invoicesListSalesResponseRowsItemFieldLockedBy                     = big.NewInt(1 << 52)
-	invoicesListSalesResponseRowsItemFieldPayToken                     = big.NewInt(1 << 53)
-	invoicesListSalesResponseRowsItemFieldPayLinkEnabled               = big.NewInt(1 << 54)
-	invoicesListSalesResponseRowsItemFieldDebtRemindersEnabled         = big.NewInt(1 << 55)
-	invoicesListSalesResponseRowsItemFieldEinvoiceSystem               = big.NewInt(1 << 56)
-	invoicesListSalesResponseRowsItemFieldEinvoiceTransport            = big.NewInt(1 << 57)
-	invoicesListSalesResponseRowsItemFieldEinvoiceMessageID            = big.NewInt(1 << 58)
-	invoicesListSalesResponseRowsItemFieldEinvoiceNumber               = big.NewInt(1 << 59)
-	invoicesListSalesResponseRowsItemFieldEinvoiceStatus               = big.NewInt(1 << 60)
-	invoicesListSalesResponseRowsItemFieldEinvoiceDetail               = big.NewInt(1 << 61)
-	invoicesListSalesResponseRowsItemFieldEinvoiceSentAt               = big.NewInt(1 << 62)
-	invoicesListSalesResponseRowsItemFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	invoicesListSalesResponseRowsItemFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	invoicesListSalesResponseRowsItemFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	invoicesListSalesResponseRowsItemFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	invoicesListSalesResponseRowsItemFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	invoicesListSalesResponseRowsItemFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	invoicesListSalesResponseRowsItemFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	invoicesListSalesResponseRowsItemFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	invoicesListSalesResponseRowsItemFieldPartnerName                  = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	invoicesListSalesResponseRowsItemFieldAdvanceUnappliedAmount       = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	invoicesListSalesResponseRowsItemFieldAdvanceOrder                 = big.NewInt(1 << 45)
+	invoicesListSalesResponseRowsItemFieldIssuedByName                 = big.NewInt(1 << 46)
+	invoicesListSalesResponseRowsItemFieldIssuedByTitle                = big.NewInt(1 << 47)
+	invoicesListSalesResponseRowsItemFieldReceivedByName               = big.NewInt(1 << 48)
+	invoicesListSalesResponseRowsItemFieldReceivedByTitle              = big.NewInt(1 << 49)
+	invoicesListSalesResponseRowsItemFieldLocale                       = big.NewInt(1 << 50)
+	invoicesListSalesResponseRowsItemFieldRecurringInvoiceID           = big.NewInt(1 << 51)
+	invoicesListSalesResponseRowsItemFieldLockedAt                     = big.NewInt(1 << 52)
+	invoicesListSalesResponseRowsItemFieldLockedBy                     = big.NewInt(1 << 53)
+	invoicesListSalesResponseRowsItemFieldPayToken                     = big.NewInt(1 << 54)
+	invoicesListSalesResponseRowsItemFieldPayLinkEnabled               = big.NewInt(1 << 55)
+	invoicesListSalesResponseRowsItemFieldDebtRemindersEnabled         = big.NewInt(1 << 56)
+	invoicesListSalesResponseRowsItemFieldEinvoiceSystem               = big.NewInt(1 << 57)
+	invoicesListSalesResponseRowsItemFieldEinvoiceTransport            = big.NewInt(1 << 58)
+	invoicesListSalesResponseRowsItemFieldEinvoiceMessageID            = big.NewInt(1 << 59)
+	invoicesListSalesResponseRowsItemFieldEinvoiceNumber               = big.NewInt(1 << 60)
+	invoicesListSalesResponseRowsItemFieldEinvoiceStatus               = big.NewInt(1 << 61)
+	invoicesListSalesResponseRowsItemFieldEinvoiceDetail               = big.NewInt(1 << 62)
+	invoicesListSalesResponseRowsItemFieldEinvoiceSentAt               = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	invoicesListSalesResponseRowsItemFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	invoicesListSalesResponseRowsItemFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	invoicesListSalesResponseRowsItemFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	invoicesListSalesResponseRowsItemFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	invoicesListSalesResponseRowsItemFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	invoicesListSalesResponseRowsItemFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	invoicesListSalesResponseRowsItemFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	invoicesListSalesResponseRowsItemFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	invoicesListSalesResponseRowsItemFieldPartnerName                  = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	invoicesListSalesResponseRowsItemFieldAdvanceUnappliedAmount       = big.NewInt(0).Lsh(big.NewInt(1), 73)
 )
 
 type InvoicesListSalesResponseRowsItem struct {
@@ -29393,33 +30887,35 @@ type InvoicesListSalesResponseRowsItem struct {
 	SeriesLabel                  *string                                     `json:"seriesLabel,omitempty" url:"seriesLabel,omitempty"`
 	DiscountPercent              string                                      `json:"discountPercent" url:"discountPercent"`
 	OrderNumber                  *string                                     `json:"orderNumber,omitempty" url:"orderNumber,omitempty"`
-	IssuedByName                 *string                                     `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
-	IssuedByTitle                *string                                     `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
-	ReceivedByName               *string                                     `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
-	ReceivedByTitle              *string                                     `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
-	Locale                       *string                                     `json:"locale,omitempty" url:"locale,omitempty"`
-	RecurringInvoiceID           *string                                     `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
-	LockedAt                     *time.Time                                  `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
-	LockedBy                     *string                                     `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
-	PayToken                     *string                                     `json:"payToken,omitempty" url:"payToken,omitempty"`
-	PayLinkEnabled               bool                                        `json:"payLinkEnabled" url:"payLinkEnabled"`
-	DebtRemindersEnabled         bool                                        `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
-	EinvoiceSystem               *string                                     `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
-	EinvoiceTransport            *string                                     `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
-	EinvoiceMessageID            *string                                     `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
-	EinvoiceNumber               *string                                     `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
-	EinvoiceStatus               *string                                     `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
-	EinvoiceDetail               *string                                     `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
-	EinvoiceSentAt               *time.Time                                  `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
-	EinvoiceCheckedAt            *time.Time                                  `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
-	PeppolMessageID              *string                                     `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
-	PeppolStatus                 *string                                     `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
-	PeppolDetail                 *string                                     `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
-	PeppolSentAt                 *time.Time                                  `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
-	PeppolCheckedAt              *time.Time                                  `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
-	CreatedAt                    time.Time                                   `json:"createdAt" url:"createdAt"`
-	UpdatedAt                    time.Time                                   `json:"updatedAt" url:"updatedAt"`
-	PartnerName                  *string                                     `json:"partnerName,omitempty" url:"partnerName,omitempty"`
+	// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+	AdvanceOrder         *InvoicesListSalesResponseRowsItemAdvanceOrder `json:"advanceOrder,omitempty" url:"advanceOrder,omitempty"`
+	IssuedByName         *string                                        `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
+	IssuedByTitle        *string                                        `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
+	ReceivedByName       *string                                        `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
+	ReceivedByTitle      *string                                        `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
+	Locale               *string                                        `json:"locale,omitempty" url:"locale,omitempty"`
+	RecurringInvoiceID   *string                                        `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
+	LockedAt             *time.Time                                     `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
+	LockedBy             *string                                        `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
+	PayToken             *string                                        `json:"payToken,omitempty" url:"payToken,omitempty"`
+	PayLinkEnabled       bool                                           `json:"payLinkEnabled" url:"payLinkEnabled"`
+	DebtRemindersEnabled bool                                           `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
+	EinvoiceSystem       *string                                        `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
+	EinvoiceTransport    *string                                        `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
+	EinvoiceMessageID    *string                                        `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
+	EinvoiceNumber       *string                                        `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
+	EinvoiceStatus       *string                                        `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
+	EinvoiceDetail       *string                                        `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
+	EinvoiceSentAt       *time.Time                                     `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
+	EinvoiceCheckedAt    *time.Time                                     `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
+	PeppolMessageID      *string                                        `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
+	PeppolStatus         *string                                        `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
+	PeppolDetail         *string                                        `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
+	PeppolSentAt         *time.Time                                     `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
+	PeppolCheckedAt      *time.Time                                     `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
+	CreatedAt            time.Time                                      `json:"createdAt" url:"createdAt"`
+	UpdatedAt            time.Time                                      `json:"updatedAt" url:"updatedAt"`
+	PartnerName          *string                                        `json:"partnerName,omitempty" url:"partnerName,omitempty"`
 	// Gross amount of an advance invoice not yet applied or credited; null on other documents
 	AdvanceUnappliedAmount *string `json:"advanceUnappliedAmount,omitempty" url:"advanceUnappliedAmount,omitempty"`
 
@@ -29743,6 +31239,13 @@ func (i *InvoicesListSalesResponseRowsItem) GetOrderNumber() *string {
 		return nil
 	}
 	return i.OrderNumber
+}
+
+func (i *InvoicesListSalesResponseRowsItem) GetAdvanceOrder() *InvoicesListSalesResponseRowsItemAdvanceOrder {
+	if i == nil {
+		return nil
+	}
+	return i.AdvanceOrder
 }
 
 func (i *InvoicesListSalesResponseRowsItem) GetIssuedByName() *string {
@@ -30270,6 +31773,13 @@ func (i *InvoicesListSalesResponseRowsItem) SetOrderNumber(orderNumber *string) 
 	i.require(invoicesListSalesResponseRowsItemFieldOrderNumber)
 }
 
+// SetAdvanceOrder sets the AdvanceOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesListSalesResponseRowsItem) SetAdvanceOrder(advanceOrder *InvoicesListSalesResponseRowsItemAdvanceOrder) {
+	i.AdvanceOrder = advanceOrder
+	i.require(invoicesListSalesResponseRowsItemFieldAdvanceOrder)
+}
+
 // SetIssuedByName sets the IssuedByName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *InvoicesListSalesResponseRowsItem) SetIssuedByName(issuedByName *string) {
@@ -30542,6 +32052,287 @@ func (i *InvoicesListSalesResponseRowsItem) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InvoicesListSalesResponseRowsItem) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+var (
+	invoicesListSalesResponseRowsItemAdvanceOrderFieldLines = big.NewInt(1 << 0)
+)
+
+type InvoicesListSalesResponseRowsItemAdvanceOrder struct {
+	Lines []*InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem `json:"lines" url:"lines"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrder) GetLines() []*InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem {
+	if i == nil {
+		return nil
+	}
+	return i.Lines
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrder) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrder) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetLines sets the Lines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrder) SetLines(lines []*InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) {
+	i.Lines = lines
+	i.require(invoicesListSalesResponseRowsItemAdvanceOrderFieldLines)
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrder) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesListSalesResponseRowsItemAdvanceOrder
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesListSalesResponseRowsItemAdvanceOrder(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrder) MarshalJSON() ([]byte, error) {
+	type embed InvoicesListSalesResponseRowsItemAdvanceOrder
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrder) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldDescription       = big.NewInt(1 << 0)
+	invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldUnit              = big.NewInt(1 << 1)
+	invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldQuantity          = big.NewInt(1 << 2)
+	invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldUnitPriceExclVat  = big.NewInt(1 << 3)
+	invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldNetAmount         = big.NewInt(1 << 4)
+	invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldVatAmount         = big.NewInt(1 << 5)
+	invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldVatClassifierCode = big.NewInt(1 << 6)
+	invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldVatRatePercent    = big.NewInt(1 << 7)
+)
+
+type InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem struct {
+	Description       string  `json:"description" url:"description"`
+	Unit              *string `json:"unit,omitempty" url:"unit,omitempty"`
+	Quantity          *string `json:"quantity,omitempty" url:"quantity,omitempty"`
+	UnitPriceExclVat  *string `json:"unitPriceExclVat,omitempty" url:"unitPriceExclVat,omitempty"`
+	NetAmount         string  `json:"netAmount" url:"netAmount"`
+	VatAmount         string  `json:"vatAmount" url:"vatAmount"`
+	VatClassifierCode *string `json:"vatClassifierCode,omitempty" url:"vatClassifierCode,omitempty"`
+	VatRatePercent    *string `json:"vatRatePercent,omitempty" url:"vatRatePercent,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) GetDescription() string {
+	if i == nil {
+		return ""
+	}
+	return i.Description
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) GetUnit() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Unit
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) GetQuantity() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Quantity
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) GetUnitPriceExclVat() *string {
+	if i == nil {
+		return nil
+	}
+	return i.UnitPriceExclVat
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) GetNetAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.NetAmount
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) GetVatAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.VatAmount
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) GetVatClassifierCode() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatClassifierCode
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) GetVatRatePercent() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatRatePercent
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) SetDescription(description string) {
+	i.Description = description
+	i.require(invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldDescription)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) SetUnit(unit *string) {
+	i.Unit = unit
+	i.require(invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldUnit)
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) SetQuantity(quantity *string) {
+	i.Quantity = quantity
+	i.require(invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldQuantity)
+}
+
+// SetUnitPriceExclVat sets the UnitPriceExclVat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) SetUnitPriceExclVat(unitPriceExclVat *string) {
+	i.UnitPriceExclVat = unitPriceExclVat
+	i.require(invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldUnitPriceExclVat)
+}
+
+// SetNetAmount sets the NetAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) SetNetAmount(netAmount string) {
+	i.NetAmount = netAmount
+	i.require(invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldNetAmount)
+}
+
+// SetVatAmount sets the VatAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) SetVatAmount(vatAmount string) {
+	i.VatAmount = vatAmount
+	i.require(invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldVatAmount)
+}
+
+// SetVatClassifierCode sets the VatClassifierCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) SetVatClassifierCode(vatClassifierCode *string) {
+	i.VatClassifierCode = vatClassifierCode
+	i.require(invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldVatClassifierCode)
+}
+
+// SetVatRatePercent sets the VatRatePercent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) SetVatRatePercent(vatRatePercent *string) {
+	i.VatRatePercent = vatRatePercent
+	i.require(invoicesListSalesResponseRowsItemAdvanceOrderLinesItemFieldVatRatePercent)
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) MarshalJSON() ([]byte, error) {
+	type embed InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesListSalesResponseRowsItemAdvanceOrderLinesItem) String() string {
 	if i == nil {
 		return "<nil>"
 	}
@@ -30875,35 +32666,36 @@ var (
 	invoicesLockSalesResponseFieldSeriesLabel                  = big.NewInt(1 << 42)
 	invoicesLockSalesResponseFieldDiscountPercent              = big.NewInt(1 << 43)
 	invoicesLockSalesResponseFieldOrderNumber                  = big.NewInt(1 << 44)
-	invoicesLockSalesResponseFieldIssuedByName                 = big.NewInt(1 << 45)
-	invoicesLockSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 46)
-	invoicesLockSalesResponseFieldReceivedByName               = big.NewInt(1 << 47)
-	invoicesLockSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 48)
-	invoicesLockSalesResponseFieldLocale                       = big.NewInt(1 << 49)
-	invoicesLockSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 50)
-	invoicesLockSalesResponseFieldLockedAt                     = big.NewInt(1 << 51)
-	invoicesLockSalesResponseFieldLockedBy                     = big.NewInt(1 << 52)
-	invoicesLockSalesResponseFieldPayToken                     = big.NewInt(1 << 53)
-	invoicesLockSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 54)
-	invoicesLockSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 55)
-	invoicesLockSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 56)
-	invoicesLockSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 57)
-	invoicesLockSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 58)
-	invoicesLockSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 59)
-	invoicesLockSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 60)
-	invoicesLockSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 61)
-	invoicesLockSalesResponseFieldEinvoiceSentAt               = big.NewInt(1 << 62)
-	invoicesLockSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	invoicesLockSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	invoicesLockSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	invoicesLockSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	invoicesLockSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	invoicesLockSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	invoicesLockSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	invoicesLockSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	invoicesLockSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	invoicesLockSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	invoicesLockSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesLockSalesResponseFieldAdvanceOrder                 = big.NewInt(1 << 45)
+	invoicesLockSalesResponseFieldIssuedByName                 = big.NewInt(1 << 46)
+	invoicesLockSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 47)
+	invoicesLockSalesResponseFieldReceivedByName               = big.NewInt(1 << 48)
+	invoicesLockSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 49)
+	invoicesLockSalesResponseFieldLocale                       = big.NewInt(1 << 50)
+	invoicesLockSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 51)
+	invoicesLockSalesResponseFieldLockedAt                     = big.NewInt(1 << 52)
+	invoicesLockSalesResponseFieldLockedBy                     = big.NewInt(1 << 53)
+	invoicesLockSalesResponseFieldPayToken                     = big.NewInt(1 << 54)
+	invoicesLockSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 55)
+	invoicesLockSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 56)
+	invoicesLockSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 57)
+	invoicesLockSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 58)
+	invoicesLockSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 59)
+	invoicesLockSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 60)
+	invoicesLockSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 61)
+	invoicesLockSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 62)
+	invoicesLockSalesResponseFieldEinvoiceSentAt               = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	invoicesLockSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	invoicesLockSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	invoicesLockSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	invoicesLockSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	invoicesLockSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	invoicesLockSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	invoicesLockSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	invoicesLockSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	invoicesLockSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	invoicesLockSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesLockSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 74)
 )
 
 type InvoicesLockSalesResponse struct {
@@ -30953,32 +32745,34 @@ type InvoicesLockSalesResponse struct {
 	SeriesLabel                  *string                             `json:"seriesLabel,omitempty" url:"seriesLabel,omitempty"`
 	DiscountPercent              string                              `json:"discountPercent" url:"discountPercent"`
 	OrderNumber                  *string                             `json:"orderNumber,omitempty" url:"orderNumber,omitempty"`
-	IssuedByName                 *string                             `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
-	IssuedByTitle                *string                             `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
-	ReceivedByName               *string                             `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
-	ReceivedByTitle              *string                             `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
-	Locale                       *string                             `json:"locale,omitempty" url:"locale,omitempty"`
-	RecurringInvoiceID           *string                             `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
-	LockedAt                     *time.Time                          `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
-	LockedBy                     *string                             `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
-	PayToken                     *string                             `json:"payToken,omitempty" url:"payToken,omitempty"`
-	PayLinkEnabled               bool                                `json:"payLinkEnabled" url:"payLinkEnabled"`
-	DebtRemindersEnabled         bool                                `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
-	EinvoiceSystem               *string                             `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
-	EinvoiceTransport            *string                             `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
-	EinvoiceMessageID            *string                             `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
-	EinvoiceNumber               *string                             `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
-	EinvoiceStatus               *string                             `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
-	EinvoiceDetail               *string                             `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
-	EinvoiceSentAt               *time.Time                          `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
-	EinvoiceCheckedAt            *time.Time                          `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
-	PeppolMessageID              *string                             `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
-	PeppolStatus                 *string                             `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
-	PeppolDetail                 *string                             `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
-	PeppolSentAt                 *time.Time                          `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
-	PeppolCheckedAt              *time.Time                          `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
-	CreatedAt                    time.Time                           `json:"createdAt" url:"createdAt"`
-	UpdatedAt                    time.Time                           `json:"updatedAt" url:"updatedAt"`
+	// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+	AdvanceOrder         *InvoicesLockSalesResponseAdvanceOrder `json:"advanceOrder,omitempty" url:"advanceOrder,omitempty"`
+	IssuedByName         *string                                `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
+	IssuedByTitle        *string                                `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
+	ReceivedByName       *string                                `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
+	ReceivedByTitle      *string                                `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
+	Locale               *string                                `json:"locale,omitempty" url:"locale,omitempty"`
+	RecurringInvoiceID   *string                                `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
+	LockedAt             *time.Time                             `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
+	LockedBy             *string                                `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
+	PayToken             *string                                `json:"payToken,omitempty" url:"payToken,omitempty"`
+	PayLinkEnabled       bool                                   `json:"payLinkEnabled" url:"payLinkEnabled"`
+	DebtRemindersEnabled bool                                   `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
+	EinvoiceSystem       *string                                `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
+	EinvoiceTransport    *string                                `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
+	EinvoiceMessageID    *string                                `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
+	EinvoiceNumber       *string                                `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
+	EinvoiceStatus       *string                                `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
+	EinvoiceDetail       *string                                `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
+	EinvoiceSentAt       *time.Time                             `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
+	EinvoiceCheckedAt    *time.Time                             `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
+	PeppolMessageID      *string                                `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
+	PeppolStatus         *string                                `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
+	PeppolDetail         *string                                `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
+	PeppolSentAt         *time.Time                             `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
+	PeppolCheckedAt      *time.Time                             `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
+	CreatedAt            time.Time                              `json:"createdAt" url:"createdAt"`
+	UpdatedAt            time.Time                              `json:"updatedAt" url:"updatedAt"`
 	// Gross amount of an advance invoice applied to final invoices so far; null on other documents
 	AdvanceAppliedAmount *string                               `json:"advanceAppliedAmount,omitempty" url:"advanceAppliedAmount,omitempty"`
 	Lines                []*InvoicesLockSalesResponseLinesItem `json:"lines" url:"lines"`
@@ -31304,6 +33098,13 @@ func (i *InvoicesLockSalesResponse) GetOrderNumber() *string {
 		return nil
 	}
 	return i.OrderNumber
+}
+
+func (i *InvoicesLockSalesResponse) GetAdvanceOrder() *InvoicesLockSalesResponseAdvanceOrder {
+	if i == nil {
+		return nil
+	}
+	return i.AdvanceOrder
 }
 
 func (i *InvoicesLockSalesResponse) GetIssuedByName() *string {
@@ -31838,6 +33639,13 @@ func (i *InvoicesLockSalesResponse) SetOrderNumber(orderNumber *string) {
 	i.require(invoicesLockSalesResponseFieldOrderNumber)
 }
 
+// SetAdvanceOrder sets the AdvanceOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesLockSalesResponse) SetAdvanceOrder(advanceOrder *InvoicesLockSalesResponseAdvanceOrder) {
+	i.AdvanceOrder = advanceOrder
+	i.require(invoicesLockSalesResponseFieldAdvanceOrder)
+}
+
 // SetIssuedByName sets the IssuedByName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *InvoicesLockSalesResponse) SetIssuedByName(issuedByName *string) {
@@ -32117,6 +33925,287 @@ func (i *InvoicesLockSalesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InvoicesLockSalesResponse) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+var (
+	invoicesLockSalesResponseAdvanceOrderFieldLines = big.NewInt(1 << 0)
+)
+
+type InvoicesLockSalesResponseAdvanceOrder struct {
+	Lines []*InvoicesLockSalesResponseAdvanceOrderLinesItem `json:"lines" url:"lines"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrder) GetLines() []*InvoicesLockSalesResponseAdvanceOrderLinesItem {
+	if i == nil {
+		return nil
+	}
+	return i.Lines
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrder) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrder) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetLines sets the Lines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesLockSalesResponseAdvanceOrder) SetLines(lines []*InvoicesLockSalesResponseAdvanceOrderLinesItem) {
+	i.Lines = lines
+	i.require(invoicesLockSalesResponseAdvanceOrderFieldLines)
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrder) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesLockSalesResponseAdvanceOrder
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesLockSalesResponseAdvanceOrder(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrder) MarshalJSON() ([]byte, error) {
+	type embed InvoicesLockSalesResponseAdvanceOrder
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrder) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invoicesLockSalesResponseAdvanceOrderLinesItemFieldDescription       = big.NewInt(1 << 0)
+	invoicesLockSalesResponseAdvanceOrderLinesItemFieldUnit              = big.NewInt(1 << 1)
+	invoicesLockSalesResponseAdvanceOrderLinesItemFieldQuantity          = big.NewInt(1 << 2)
+	invoicesLockSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat  = big.NewInt(1 << 3)
+	invoicesLockSalesResponseAdvanceOrderLinesItemFieldNetAmount         = big.NewInt(1 << 4)
+	invoicesLockSalesResponseAdvanceOrderLinesItemFieldVatAmount         = big.NewInt(1 << 5)
+	invoicesLockSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode = big.NewInt(1 << 6)
+	invoicesLockSalesResponseAdvanceOrderLinesItemFieldVatRatePercent    = big.NewInt(1 << 7)
+)
+
+type InvoicesLockSalesResponseAdvanceOrderLinesItem struct {
+	Description       string  `json:"description" url:"description"`
+	Unit              *string `json:"unit,omitempty" url:"unit,omitempty"`
+	Quantity          *string `json:"quantity,omitempty" url:"quantity,omitempty"`
+	UnitPriceExclVat  *string `json:"unitPriceExclVat,omitempty" url:"unitPriceExclVat,omitempty"`
+	NetAmount         string  `json:"netAmount" url:"netAmount"`
+	VatAmount         string  `json:"vatAmount" url:"vatAmount"`
+	VatClassifierCode *string `json:"vatClassifierCode,omitempty" url:"vatClassifierCode,omitempty"`
+	VatRatePercent    *string `json:"vatRatePercent,omitempty" url:"vatRatePercent,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) GetDescription() string {
+	if i == nil {
+		return ""
+	}
+	return i.Description
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) GetUnit() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Unit
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) GetQuantity() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Quantity
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) GetUnitPriceExclVat() *string {
+	if i == nil {
+		return nil
+	}
+	return i.UnitPriceExclVat
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) GetNetAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.NetAmount
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) GetVatAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.VatAmount
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) GetVatClassifierCode() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatClassifierCode
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) GetVatRatePercent() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatRatePercent
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) SetDescription(description string) {
+	i.Description = description
+	i.require(invoicesLockSalesResponseAdvanceOrderLinesItemFieldDescription)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) SetUnit(unit *string) {
+	i.Unit = unit
+	i.require(invoicesLockSalesResponseAdvanceOrderLinesItemFieldUnit)
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) SetQuantity(quantity *string) {
+	i.Quantity = quantity
+	i.require(invoicesLockSalesResponseAdvanceOrderLinesItemFieldQuantity)
+}
+
+// SetUnitPriceExclVat sets the UnitPriceExclVat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) SetUnitPriceExclVat(unitPriceExclVat *string) {
+	i.UnitPriceExclVat = unitPriceExclVat
+	i.require(invoicesLockSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat)
+}
+
+// SetNetAmount sets the NetAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) SetNetAmount(netAmount string) {
+	i.NetAmount = netAmount
+	i.require(invoicesLockSalesResponseAdvanceOrderLinesItemFieldNetAmount)
+}
+
+// SetVatAmount sets the VatAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) SetVatAmount(vatAmount string) {
+	i.VatAmount = vatAmount
+	i.require(invoicesLockSalesResponseAdvanceOrderLinesItemFieldVatAmount)
+}
+
+// SetVatClassifierCode sets the VatClassifierCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) SetVatClassifierCode(vatClassifierCode *string) {
+	i.VatClassifierCode = vatClassifierCode
+	i.require(invoicesLockSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode)
+}
+
+// SetVatRatePercent sets the VatRatePercent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) SetVatRatePercent(vatRatePercent *string) {
+	i.VatRatePercent = vatRatePercent
+	i.require(invoicesLockSalesResponseAdvanceOrderLinesItemFieldVatRatePercent)
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesLockSalesResponseAdvanceOrderLinesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesLockSalesResponseAdvanceOrderLinesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) MarshalJSON() ([]byte, error) {
+	type embed InvoicesLockSalesResponseAdvanceOrderLinesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesLockSalesResponseAdvanceOrderLinesItem) String() string {
 	if i == nil {
 		return "<nil>"
 	}
@@ -35167,35 +37256,36 @@ var (
 	invoicesReverseSalesResponseFieldSeriesLabel                  = big.NewInt(1 << 42)
 	invoicesReverseSalesResponseFieldDiscountPercent              = big.NewInt(1 << 43)
 	invoicesReverseSalesResponseFieldOrderNumber                  = big.NewInt(1 << 44)
-	invoicesReverseSalesResponseFieldIssuedByName                 = big.NewInt(1 << 45)
-	invoicesReverseSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 46)
-	invoicesReverseSalesResponseFieldReceivedByName               = big.NewInt(1 << 47)
-	invoicesReverseSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 48)
-	invoicesReverseSalesResponseFieldLocale                       = big.NewInt(1 << 49)
-	invoicesReverseSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 50)
-	invoicesReverseSalesResponseFieldLockedAt                     = big.NewInt(1 << 51)
-	invoicesReverseSalesResponseFieldLockedBy                     = big.NewInt(1 << 52)
-	invoicesReverseSalesResponseFieldPayToken                     = big.NewInt(1 << 53)
-	invoicesReverseSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 54)
-	invoicesReverseSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 55)
-	invoicesReverseSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 56)
-	invoicesReverseSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 57)
-	invoicesReverseSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 58)
-	invoicesReverseSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 59)
-	invoicesReverseSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 60)
-	invoicesReverseSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 61)
-	invoicesReverseSalesResponseFieldEinvoiceSentAt               = big.NewInt(1 << 62)
-	invoicesReverseSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	invoicesReverseSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	invoicesReverseSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	invoicesReverseSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	invoicesReverseSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	invoicesReverseSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	invoicesReverseSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	invoicesReverseSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	invoicesReverseSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	invoicesReverseSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	invoicesReverseSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesReverseSalesResponseFieldAdvanceOrder                 = big.NewInt(1 << 45)
+	invoicesReverseSalesResponseFieldIssuedByName                 = big.NewInt(1 << 46)
+	invoicesReverseSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 47)
+	invoicesReverseSalesResponseFieldReceivedByName               = big.NewInt(1 << 48)
+	invoicesReverseSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 49)
+	invoicesReverseSalesResponseFieldLocale                       = big.NewInt(1 << 50)
+	invoicesReverseSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 51)
+	invoicesReverseSalesResponseFieldLockedAt                     = big.NewInt(1 << 52)
+	invoicesReverseSalesResponseFieldLockedBy                     = big.NewInt(1 << 53)
+	invoicesReverseSalesResponseFieldPayToken                     = big.NewInt(1 << 54)
+	invoicesReverseSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 55)
+	invoicesReverseSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 56)
+	invoicesReverseSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 57)
+	invoicesReverseSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 58)
+	invoicesReverseSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 59)
+	invoicesReverseSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 60)
+	invoicesReverseSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 61)
+	invoicesReverseSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 62)
+	invoicesReverseSalesResponseFieldEinvoiceSentAt               = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	invoicesReverseSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	invoicesReverseSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	invoicesReverseSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	invoicesReverseSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	invoicesReverseSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	invoicesReverseSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	invoicesReverseSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	invoicesReverseSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	invoicesReverseSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	invoicesReverseSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesReverseSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 74)
 )
 
 type InvoicesReverseSalesResponse struct {
@@ -35245,32 +37335,34 @@ type InvoicesReverseSalesResponse struct {
 	SeriesLabel                  *string                                `json:"seriesLabel,omitempty" url:"seriesLabel,omitempty"`
 	DiscountPercent              string                                 `json:"discountPercent" url:"discountPercent"`
 	OrderNumber                  *string                                `json:"orderNumber,omitempty" url:"orderNumber,omitempty"`
-	IssuedByName                 *string                                `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
-	IssuedByTitle                *string                                `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
-	ReceivedByName               *string                                `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
-	ReceivedByTitle              *string                                `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
-	Locale                       *string                                `json:"locale,omitempty" url:"locale,omitempty"`
-	RecurringInvoiceID           *string                                `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
-	LockedAt                     *time.Time                             `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
-	LockedBy                     *string                                `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
-	PayToken                     *string                                `json:"payToken,omitempty" url:"payToken,omitempty"`
-	PayLinkEnabled               bool                                   `json:"payLinkEnabled" url:"payLinkEnabled"`
-	DebtRemindersEnabled         bool                                   `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
-	EinvoiceSystem               *string                                `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
-	EinvoiceTransport            *string                                `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
-	EinvoiceMessageID            *string                                `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
-	EinvoiceNumber               *string                                `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
-	EinvoiceStatus               *string                                `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
-	EinvoiceDetail               *string                                `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
-	EinvoiceSentAt               *time.Time                             `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
-	EinvoiceCheckedAt            *time.Time                             `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
-	PeppolMessageID              *string                                `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
-	PeppolStatus                 *string                                `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
-	PeppolDetail                 *string                                `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
-	PeppolSentAt                 *time.Time                             `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
-	PeppolCheckedAt              *time.Time                             `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
-	CreatedAt                    time.Time                              `json:"createdAt" url:"createdAt"`
-	UpdatedAt                    time.Time                              `json:"updatedAt" url:"updatedAt"`
+	// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+	AdvanceOrder         *InvoicesReverseSalesResponseAdvanceOrder `json:"advanceOrder,omitempty" url:"advanceOrder,omitempty"`
+	IssuedByName         *string                                   `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
+	IssuedByTitle        *string                                   `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
+	ReceivedByName       *string                                   `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
+	ReceivedByTitle      *string                                   `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
+	Locale               *string                                   `json:"locale,omitempty" url:"locale,omitempty"`
+	RecurringInvoiceID   *string                                   `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
+	LockedAt             *time.Time                                `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
+	LockedBy             *string                                   `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
+	PayToken             *string                                   `json:"payToken,omitempty" url:"payToken,omitempty"`
+	PayLinkEnabled       bool                                      `json:"payLinkEnabled" url:"payLinkEnabled"`
+	DebtRemindersEnabled bool                                      `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
+	EinvoiceSystem       *string                                   `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
+	EinvoiceTransport    *string                                   `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
+	EinvoiceMessageID    *string                                   `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
+	EinvoiceNumber       *string                                   `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
+	EinvoiceStatus       *string                                   `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
+	EinvoiceDetail       *string                                   `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
+	EinvoiceSentAt       *time.Time                                `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
+	EinvoiceCheckedAt    *time.Time                                `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
+	PeppolMessageID      *string                                   `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
+	PeppolStatus         *string                                   `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
+	PeppolDetail         *string                                   `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
+	PeppolSentAt         *time.Time                                `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
+	PeppolCheckedAt      *time.Time                                `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
+	CreatedAt            time.Time                                 `json:"createdAt" url:"createdAt"`
+	UpdatedAt            time.Time                                 `json:"updatedAt" url:"updatedAt"`
 	// Gross amount of an advance invoice applied to final invoices so far; null on other documents
 	AdvanceAppliedAmount *string                                  `json:"advanceAppliedAmount,omitempty" url:"advanceAppliedAmount,omitempty"`
 	Lines                []*InvoicesReverseSalesResponseLinesItem `json:"lines" url:"lines"`
@@ -35596,6 +37688,13 @@ func (i *InvoicesReverseSalesResponse) GetOrderNumber() *string {
 		return nil
 	}
 	return i.OrderNumber
+}
+
+func (i *InvoicesReverseSalesResponse) GetAdvanceOrder() *InvoicesReverseSalesResponseAdvanceOrder {
+	if i == nil {
+		return nil
+	}
+	return i.AdvanceOrder
 }
 
 func (i *InvoicesReverseSalesResponse) GetIssuedByName() *string {
@@ -36130,6 +38229,13 @@ func (i *InvoicesReverseSalesResponse) SetOrderNumber(orderNumber *string) {
 	i.require(invoicesReverseSalesResponseFieldOrderNumber)
 }
 
+// SetAdvanceOrder sets the AdvanceOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesReverseSalesResponse) SetAdvanceOrder(advanceOrder *InvoicesReverseSalesResponseAdvanceOrder) {
+	i.AdvanceOrder = advanceOrder
+	i.require(invoicesReverseSalesResponseFieldAdvanceOrder)
+}
+
 // SetIssuedByName sets the IssuedByName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *InvoicesReverseSalesResponse) SetIssuedByName(issuedByName *string) {
@@ -36409,6 +38515,287 @@ func (i *InvoicesReverseSalesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InvoicesReverseSalesResponse) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+var (
+	invoicesReverseSalesResponseAdvanceOrderFieldLines = big.NewInt(1 << 0)
+)
+
+type InvoicesReverseSalesResponseAdvanceOrder struct {
+	Lines []*InvoicesReverseSalesResponseAdvanceOrderLinesItem `json:"lines" url:"lines"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrder) GetLines() []*InvoicesReverseSalesResponseAdvanceOrderLinesItem {
+	if i == nil {
+		return nil
+	}
+	return i.Lines
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrder) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrder) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetLines sets the Lines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesReverseSalesResponseAdvanceOrder) SetLines(lines []*InvoicesReverseSalesResponseAdvanceOrderLinesItem) {
+	i.Lines = lines
+	i.require(invoicesReverseSalesResponseAdvanceOrderFieldLines)
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrder) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesReverseSalesResponseAdvanceOrder
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesReverseSalesResponseAdvanceOrder(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrder) MarshalJSON() ([]byte, error) {
+	type embed InvoicesReverseSalesResponseAdvanceOrder
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrder) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invoicesReverseSalesResponseAdvanceOrderLinesItemFieldDescription       = big.NewInt(1 << 0)
+	invoicesReverseSalesResponseAdvanceOrderLinesItemFieldUnit              = big.NewInt(1 << 1)
+	invoicesReverseSalesResponseAdvanceOrderLinesItemFieldQuantity          = big.NewInt(1 << 2)
+	invoicesReverseSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat  = big.NewInt(1 << 3)
+	invoicesReverseSalesResponseAdvanceOrderLinesItemFieldNetAmount         = big.NewInt(1 << 4)
+	invoicesReverseSalesResponseAdvanceOrderLinesItemFieldVatAmount         = big.NewInt(1 << 5)
+	invoicesReverseSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode = big.NewInt(1 << 6)
+	invoicesReverseSalesResponseAdvanceOrderLinesItemFieldVatRatePercent    = big.NewInt(1 << 7)
+)
+
+type InvoicesReverseSalesResponseAdvanceOrderLinesItem struct {
+	Description       string  `json:"description" url:"description"`
+	Unit              *string `json:"unit,omitempty" url:"unit,omitempty"`
+	Quantity          *string `json:"quantity,omitempty" url:"quantity,omitempty"`
+	UnitPriceExclVat  *string `json:"unitPriceExclVat,omitempty" url:"unitPriceExclVat,omitempty"`
+	NetAmount         string  `json:"netAmount" url:"netAmount"`
+	VatAmount         string  `json:"vatAmount" url:"vatAmount"`
+	VatClassifierCode *string `json:"vatClassifierCode,omitempty" url:"vatClassifierCode,omitempty"`
+	VatRatePercent    *string `json:"vatRatePercent,omitempty" url:"vatRatePercent,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) GetDescription() string {
+	if i == nil {
+		return ""
+	}
+	return i.Description
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) GetUnit() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Unit
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) GetQuantity() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Quantity
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) GetUnitPriceExclVat() *string {
+	if i == nil {
+		return nil
+	}
+	return i.UnitPriceExclVat
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) GetNetAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.NetAmount
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) GetVatAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.VatAmount
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) GetVatClassifierCode() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatClassifierCode
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) GetVatRatePercent() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatRatePercent
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) SetDescription(description string) {
+	i.Description = description
+	i.require(invoicesReverseSalesResponseAdvanceOrderLinesItemFieldDescription)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) SetUnit(unit *string) {
+	i.Unit = unit
+	i.require(invoicesReverseSalesResponseAdvanceOrderLinesItemFieldUnit)
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) SetQuantity(quantity *string) {
+	i.Quantity = quantity
+	i.require(invoicesReverseSalesResponseAdvanceOrderLinesItemFieldQuantity)
+}
+
+// SetUnitPriceExclVat sets the UnitPriceExclVat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) SetUnitPriceExclVat(unitPriceExclVat *string) {
+	i.UnitPriceExclVat = unitPriceExclVat
+	i.require(invoicesReverseSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat)
+}
+
+// SetNetAmount sets the NetAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) SetNetAmount(netAmount string) {
+	i.NetAmount = netAmount
+	i.require(invoicesReverseSalesResponseAdvanceOrderLinesItemFieldNetAmount)
+}
+
+// SetVatAmount sets the VatAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) SetVatAmount(vatAmount string) {
+	i.VatAmount = vatAmount
+	i.require(invoicesReverseSalesResponseAdvanceOrderLinesItemFieldVatAmount)
+}
+
+// SetVatClassifierCode sets the VatClassifierCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) SetVatClassifierCode(vatClassifierCode *string) {
+	i.VatClassifierCode = vatClassifierCode
+	i.require(invoicesReverseSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode)
+}
+
+// SetVatRatePercent sets the VatRatePercent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) SetVatRatePercent(vatRatePercent *string) {
+	i.VatRatePercent = vatRatePercent
+	i.require(invoicesReverseSalesResponseAdvanceOrderLinesItemFieldVatRatePercent)
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesReverseSalesResponseAdvanceOrderLinesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesReverseSalesResponseAdvanceOrderLinesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) MarshalJSON() ([]byte, error) {
+	type embed InvoicesReverseSalesResponseAdvanceOrderLinesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesReverseSalesResponseAdvanceOrderLinesItem) String() string {
 	if i == nil {
 		return "<nil>"
 	}
@@ -38629,35 +41016,36 @@ var (
 	invoicesUnlockSalesResponseFieldSeriesLabel                  = big.NewInt(1 << 42)
 	invoicesUnlockSalesResponseFieldDiscountPercent              = big.NewInt(1 << 43)
 	invoicesUnlockSalesResponseFieldOrderNumber                  = big.NewInt(1 << 44)
-	invoicesUnlockSalesResponseFieldIssuedByName                 = big.NewInt(1 << 45)
-	invoicesUnlockSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 46)
-	invoicesUnlockSalesResponseFieldReceivedByName               = big.NewInt(1 << 47)
-	invoicesUnlockSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 48)
-	invoicesUnlockSalesResponseFieldLocale                       = big.NewInt(1 << 49)
-	invoicesUnlockSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 50)
-	invoicesUnlockSalesResponseFieldLockedAt                     = big.NewInt(1 << 51)
-	invoicesUnlockSalesResponseFieldLockedBy                     = big.NewInt(1 << 52)
-	invoicesUnlockSalesResponseFieldPayToken                     = big.NewInt(1 << 53)
-	invoicesUnlockSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 54)
-	invoicesUnlockSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 55)
-	invoicesUnlockSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 56)
-	invoicesUnlockSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 57)
-	invoicesUnlockSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 58)
-	invoicesUnlockSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 59)
-	invoicesUnlockSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 60)
-	invoicesUnlockSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 61)
-	invoicesUnlockSalesResponseFieldEinvoiceSentAt               = big.NewInt(1 << 62)
-	invoicesUnlockSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	invoicesUnlockSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	invoicesUnlockSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	invoicesUnlockSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	invoicesUnlockSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	invoicesUnlockSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	invoicesUnlockSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	invoicesUnlockSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	invoicesUnlockSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	invoicesUnlockSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	invoicesUnlockSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesUnlockSalesResponseFieldAdvanceOrder                 = big.NewInt(1 << 45)
+	invoicesUnlockSalesResponseFieldIssuedByName                 = big.NewInt(1 << 46)
+	invoicesUnlockSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 47)
+	invoicesUnlockSalesResponseFieldReceivedByName               = big.NewInt(1 << 48)
+	invoicesUnlockSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 49)
+	invoicesUnlockSalesResponseFieldLocale                       = big.NewInt(1 << 50)
+	invoicesUnlockSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 51)
+	invoicesUnlockSalesResponseFieldLockedAt                     = big.NewInt(1 << 52)
+	invoicesUnlockSalesResponseFieldLockedBy                     = big.NewInt(1 << 53)
+	invoicesUnlockSalesResponseFieldPayToken                     = big.NewInt(1 << 54)
+	invoicesUnlockSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 55)
+	invoicesUnlockSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 56)
+	invoicesUnlockSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 57)
+	invoicesUnlockSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 58)
+	invoicesUnlockSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 59)
+	invoicesUnlockSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 60)
+	invoicesUnlockSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 61)
+	invoicesUnlockSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 62)
+	invoicesUnlockSalesResponseFieldEinvoiceSentAt               = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	invoicesUnlockSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	invoicesUnlockSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	invoicesUnlockSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	invoicesUnlockSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	invoicesUnlockSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	invoicesUnlockSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	invoicesUnlockSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	invoicesUnlockSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	invoicesUnlockSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	invoicesUnlockSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesUnlockSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 74)
 )
 
 type InvoicesUnlockSalesResponse struct {
@@ -38707,32 +41095,34 @@ type InvoicesUnlockSalesResponse struct {
 	SeriesLabel                  *string                               `json:"seriesLabel,omitempty" url:"seriesLabel,omitempty"`
 	DiscountPercent              string                                `json:"discountPercent" url:"discountPercent"`
 	OrderNumber                  *string                               `json:"orderNumber,omitempty" url:"orderNumber,omitempty"`
-	IssuedByName                 *string                               `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
-	IssuedByTitle                *string                               `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
-	ReceivedByName               *string                               `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
-	ReceivedByTitle              *string                               `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
-	Locale                       *string                               `json:"locale,omitempty" url:"locale,omitempty"`
-	RecurringInvoiceID           *string                               `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
-	LockedAt                     *time.Time                            `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
-	LockedBy                     *string                               `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
-	PayToken                     *string                               `json:"payToken,omitempty" url:"payToken,omitempty"`
-	PayLinkEnabled               bool                                  `json:"payLinkEnabled" url:"payLinkEnabled"`
-	DebtRemindersEnabled         bool                                  `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
-	EinvoiceSystem               *string                               `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
-	EinvoiceTransport            *string                               `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
-	EinvoiceMessageID            *string                               `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
-	EinvoiceNumber               *string                               `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
-	EinvoiceStatus               *string                               `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
-	EinvoiceDetail               *string                               `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
-	EinvoiceSentAt               *time.Time                            `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
-	EinvoiceCheckedAt            *time.Time                            `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
-	PeppolMessageID              *string                               `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
-	PeppolStatus                 *string                               `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
-	PeppolDetail                 *string                               `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
-	PeppolSentAt                 *time.Time                            `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
-	PeppolCheckedAt              *time.Time                            `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
-	CreatedAt                    time.Time                             `json:"createdAt" url:"createdAt"`
-	UpdatedAt                    time.Time                             `json:"updatedAt" url:"updatedAt"`
+	// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+	AdvanceOrder         *InvoicesUnlockSalesResponseAdvanceOrder `json:"advanceOrder,omitempty" url:"advanceOrder,omitempty"`
+	IssuedByName         *string                                  `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
+	IssuedByTitle        *string                                  `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
+	ReceivedByName       *string                                  `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
+	ReceivedByTitle      *string                                  `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
+	Locale               *string                                  `json:"locale,omitempty" url:"locale,omitempty"`
+	RecurringInvoiceID   *string                                  `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
+	LockedAt             *time.Time                               `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
+	LockedBy             *string                                  `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
+	PayToken             *string                                  `json:"payToken,omitempty" url:"payToken,omitempty"`
+	PayLinkEnabled       bool                                     `json:"payLinkEnabled" url:"payLinkEnabled"`
+	DebtRemindersEnabled bool                                     `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
+	EinvoiceSystem       *string                                  `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
+	EinvoiceTransport    *string                                  `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
+	EinvoiceMessageID    *string                                  `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
+	EinvoiceNumber       *string                                  `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
+	EinvoiceStatus       *string                                  `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
+	EinvoiceDetail       *string                                  `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
+	EinvoiceSentAt       *time.Time                               `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
+	EinvoiceCheckedAt    *time.Time                               `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
+	PeppolMessageID      *string                                  `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
+	PeppolStatus         *string                                  `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
+	PeppolDetail         *string                                  `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
+	PeppolSentAt         *time.Time                               `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
+	PeppolCheckedAt      *time.Time                               `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
+	CreatedAt            time.Time                                `json:"createdAt" url:"createdAt"`
+	UpdatedAt            time.Time                                `json:"updatedAt" url:"updatedAt"`
 	// Gross amount of an advance invoice applied to final invoices so far; null on other documents
 	AdvanceAppliedAmount *string                                 `json:"advanceAppliedAmount,omitempty" url:"advanceAppliedAmount,omitempty"`
 	Lines                []*InvoicesUnlockSalesResponseLinesItem `json:"lines" url:"lines"`
@@ -39058,6 +41448,13 @@ func (i *InvoicesUnlockSalesResponse) GetOrderNumber() *string {
 		return nil
 	}
 	return i.OrderNumber
+}
+
+func (i *InvoicesUnlockSalesResponse) GetAdvanceOrder() *InvoicesUnlockSalesResponseAdvanceOrder {
+	if i == nil {
+		return nil
+	}
+	return i.AdvanceOrder
 }
 
 func (i *InvoicesUnlockSalesResponse) GetIssuedByName() *string {
@@ -39592,6 +41989,13 @@ func (i *InvoicesUnlockSalesResponse) SetOrderNumber(orderNumber *string) {
 	i.require(invoicesUnlockSalesResponseFieldOrderNumber)
 }
 
+// SetAdvanceOrder sets the AdvanceOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUnlockSalesResponse) SetAdvanceOrder(advanceOrder *InvoicesUnlockSalesResponseAdvanceOrder) {
+	i.AdvanceOrder = advanceOrder
+	i.require(invoicesUnlockSalesResponseFieldAdvanceOrder)
+}
+
 // SetIssuedByName sets the IssuedByName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *InvoicesUnlockSalesResponse) SetIssuedByName(issuedByName *string) {
@@ -39871,6 +42275,287 @@ func (i *InvoicesUnlockSalesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InvoicesUnlockSalesResponse) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+var (
+	invoicesUnlockSalesResponseAdvanceOrderFieldLines = big.NewInt(1 << 0)
+)
+
+type InvoicesUnlockSalesResponseAdvanceOrder struct {
+	Lines []*InvoicesUnlockSalesResponseAdvanceOrderLinesItem `json:"lines" url:"lines"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrder) GetLines() []*InvoicesUnlockSalesResponseAdvanceOrderLinesItem {
+	if i == nil {
+		return nil
+	}
+	return i.Lines
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrder) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrder) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetLines sets the Lines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUnlockSalesResponseAdvanceOrder) SetLines(lines []*InvoicesUnlockSalesResponseAdvanceOrderLinesItem) {
+	i.Lines = lines
+	i.require(invoicesUnlockSalesResponseAdvanceOrderFieldLines)
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrder) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesUnlockSalesResponseAdvanceOrder
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesUnlockSalesResponseAdvanceOrder(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrder) MarshalJSON() ([]byte, error) {
+	type embed InvoicesUnlockSalesResponseAdvanceOrder
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrder) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldDescription       = big.NewInt(1 << 0)
+	invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldUnit              = big.NewInt(1 << 1)
+	invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldQuantity          = big.NewInt(1 << 2)
+	invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat  = big.NewInt(1 << 3)
+	invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldNetAmount         = big.NewInt(1 << 4)
+	invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldVatAmount         = big.NewInt(1 << 5)
+	invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode = big.NewInt(1 << 6)
+	invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldVatRatePercent    = big.NewInt(1 << 7)
+)
+
+type InvoicesUnlockSalesResponseAdvanceOrderLinesItem struct {
+	Description       string  `json:"description" url:"description"`
+	Unit              *string `json:"unit,omitempty" url:"unit,omitempty"`
+	Quantity          *string `json:"quantity,omitempty" url:"quantity,omitempty"`
+	UnitPriceExclVat  *string `json:"unitPriceExclVat,omitempty" url:"unitPriceExclVat,omitempty"`
+	NetAmount         string  `json:"netAmount" url:"netAmount"`
+	VatAmount         string  `json:"vatAmount" url:"vatAmount"`
+	VatClassifierCode *string `json:"vatClassifierCode,omitempty" url:"vatClassifierCode,omitempty"`
+	VatRatePercent    *string `json:"vatRatePercent,omitempty" url:"vatRatePercent,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) GetDescription() string {
+	if i == nil {
+		return ""
+	}
+	return i.Description
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) GetUnit() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Unit
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) GetQuantity() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Quantity
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) GetUnitPriceExclVat() *string {
+	if i == nil {
+		return nil
+	}
+	return i.UnitPriceExclVat
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) GetNetAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.NetAmount
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) GetVatAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.VatAmount
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) GetVatClassifierCode() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatClassifierCode
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) GetVatRatePercent() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatRatePercent
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) SetDescription(description string) {
+	i.Description = description
+	i.require(invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldDescription)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) SetUnit(unit *string) {
+	i.Unit = unit
+	i.require(invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldUnit)
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) SetQuantity(quantity *string) {
+	i.Quantity = quantity
+	i.require(invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldQuantity)
+}
+
+// SetUnitPriceExclVat sets the UnitPriceExclVat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) SetUnitPriceExclVat(unitPriceExclVat *string) {
+	i.UnitPriceExclVat = unitPriceExclVat
+	i.require(invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat)
+}
+
+// SetNetAmount sets the NetAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) SetNetAmount(netAmount string) {
+	i.NetAmount = netAmount
+	i.require(invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldNetAmount)
+}
+
+// SetVatAmount sets the VatAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) SetVatAmount(vatAmount string) {
+	i.VatAmount = vatAmount
+	i.require(invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldVatAmount)
+}
+
+// SetVatClassifierCode sets the VatClassifierCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) SetVatClassifierCode(vatClassifierCode *string) {
+	i.VatClassifierCode = vatClassifierCode
+	i.require(invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode)
+}
+
+// SetVatRatePercent sets the VatRatePercent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) SetVatRatePercent(vatRatePercent *string) {
+	i.VatRatePercent = vatRatePercent
+	i.require(invoicesUnlockSalesResponseAdvanceOrderLinesItemFieldVatRatePercent)
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesUnlockSalesResponseAdvanceOrderLinesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesUnlockSalesResponseAdvanceOrderLinesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) MarshalJSON() ([]byte, error) {
+	type embed InvoicesUnlockSalesResponseAdvanceOrderLinesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesUnlockSalesResponseAdvanceOrderLinesItem) String() string {
 	if i == nil {
 		return "<nil>"
 	}
@@ -41830,6 +44515,287 @@ func (i InvoicesUnlockSalesResponseVatScheme) Ptr() *InvoicesUnlockSalesResponse
 	return &i
 }
 
+// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+var (
+	invoicesUpdateSalesRequestAdvanceOrderFieldLines = big.NewInt(1 << 0)
+)
+
+type InvoicesUpdateSalesRequestAdvanceOrder struct {
+	Lines []*InvoicesUpdateSalesRequestAdvanceOrderLinesItem `json:"lines" url:"lines"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrder) GetLines() []*InvoicesUpdateSalesRequestAdvanceOrderLinesItem {
+	if i == nil {
+		return nil
+	}
+	return i.Lines
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrder) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrder) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetLines sets the Lines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesRequestAdvanceOrder) SetLines(lines []*InvoicesUpdateSalesRequestAdvanceOrderLinesItem) {
+	i.Lines = lines
+	i.require(invoicesUpdateSalesRequestAdvanceOrderFieldLines)
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrder) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesUpdateSalesRequestAdvanceOrder
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesUpdateSalesRequestAdvanceOrder(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrder) MarshalJSON() ([]byte, error) {
+	type embed InvoicesUpdateSalesRequestAdvanceOrder
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrder) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldDescription       = big.NewInt(1 << 0)
+	invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldUnit              = big.NewInt(1 << 1)
+	invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldQuantity          = big.NewInt(1 << 2)
+	invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldUnitPriceExclVat  = big.NewInt(1 << 3)
+	invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldNetAmount         = big.NewInt(1 << 4)
+	invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldVatAmount         = big.NewInt(1 << 5)
+	invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldVatClassifierCode = big.NewInt(1 << 6)
+	invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldVatRatePercent    = big.NewInt(1 << 7)
+)
+
+type InvoicesUpdateSalesRequestAdvanceOrderLinesItem struct {
+	Description       string  `json:"description" url:"description"`
+	Unit              *string `json:"unit,omitempty" url:"unit,omitempty"`
+	Quantity          *string `json:"quantity,omitempty" url:"quantity,omitempty"`
+	UnitPriceExclVat  *string `json:"unitPriceExclVat,omitempty" url:"unitPriceExclVat,omitempty"`
+	NetAmount         string  `json:"netAmount" url:"netAmount"`
+	VatAmount         string  `json:"vatAmount" url:"vatAmount"`
+	VatClassifierCode *string `json:"vatClassifierCode,omitempty" url:"vatClassifierCode,omitempty"`
+	VatRatePercent    *string `json:"vatRatePercent,omitempty" url:"vatRatePercent,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) GetDescription() string {
+	if i == nil {
+		return ""
+	}
+	return i.Description
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) GetUnit() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Unit
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) GetQuantity() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Quantity
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) GetUnitPriceExclVat() *string {
+	if i == nil {
+		return nil
+	}
+	return i.UnitPriceExclVat
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) GetNetAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.NetAmount
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) GetVatAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.VatAmount
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) GetVatClassifierCode() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatClassifierCode
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) GetVatRatePercent() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatRatePercent
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) SetDescription(description string) {
+	i.Description = description
+	i.require(invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldDescription)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) SetUnit(unit *string) {
+	i.Unit = unit
+	i.require(invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldUnit)
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) SetQuantity(quantity *string) {
+	i.Quantity = quantity
+	i.require(invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldQuantity)
+}
+
+// SetUnitPriceExclVat sets the UnitPriceExclVat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) SetUnitPriceExclVat(unitPriceExclVat *string) {
+	i.UnitPriceExclVat = unitPriceExclVat
+	i.require(invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldUnitPriceExclVat)
+}
+
+// SetNetAmount sets the NetAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) SetNetAmount(netAmount string) {
+	i.NetAmount = netAmount
+	i.require(invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldNetAmount)
+}
+
+// SetVatAmount sets the VatAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) SetVatAmount(vatAmount string) {
+	i.VatAmount = vatAmount
+	i.require(invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldVatAmount)
+}
+
+// SetVatClassifierCode sets the VatClassifierCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) SetVatClassifierCode(vatClassifierCode *string) {
+	i.VatClassifierCode = vatClassifierCode
+	i.require(invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldVatClassifierCode)
+}
+
+// SetVatRatePercent sets the VatRatePercent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) SetVatRatePercent(vatRatePercent *string) {
+	i.VatRatePercent = vatRatePercent
+	i.require(invoicesUpdateSalesRequestAdvanceOrderLinesItemFieldVatRatePercent)
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesUpdateSalesRequestAdvanceOrderLinesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesUpdateSalesRequestAdvanceOrderLinesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) MarshalJSON() ([]byte, error) {
+	type embed InvoicesUpdateSalesRequestAdvanceOrderLinesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesUpdateSalesRequestAdvanceOrderLinesItem) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
 var (
 	invoicesUpdateSalesRequestDeliveryAddressFieldStreet      = big.NewInt(1 << 0)
 	invoicesUpdateSalesRequestDeliveryAddressFieldCity        = big.NewInt(1 << 1)
@@ -42870,35 +45836,36 @@ var (
 	invoicesUpdateSalesResponseFieldSeriesLabel                  = big.NewInt(1 << 42)
 	invoicesUpdateSalesResponseFieldDiscountPercent              = big.NewInt(1 << 43)
 	invoicesUpdateSalesResponseFieldOrderNumber                  = big.NewInt(1 << 44)
-	invoicesUpdateSalesResponseFieldIssuedByName                 = big.NewInt(1 << 45)
-	invoicesUpdateSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 46)
-	invoicesUpdateSalesResponseFieldReceivedByName               = big.NewInt(1 << 47)
-	invoicesUpdateSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 48)
-	invoicesUpdateSalesResponseFieldLocale                       = big.NewInt(1 << 49)
-	invoicesUpdateSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 50)
-	invoicesUpdateSalesResponseFieldLockedAt                     = big.NewInt(1 << 51)
-	invoicesUpdateSalesResponseFieldLockedBy                     = big.NewInt(1 << 52)
-	invoicesUpdateSalesResponseFieldPayToken                     = big.NewInt(1 << 53)
-	invoicesUpdateSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 54)
-	invoicesUpdateSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 55)
-	invoicesUpdateSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 56)
-	invoicesUpdateSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 57)
-	invoicesUpdateSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 58)
-	invoicesUpdateSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 59)
-	invoicesUpdateSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 60)
-	invoicesUpdateSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 61)
-	invoicesUpdateSalesResponseFieldEinvoiceSentAt               = big.NewInt(1 << 62)
-	invoicesUpdateSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 63)
-	invoicesUpdateSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 64)
-	invoicesUpdateSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 65)
-	invoicesUpdateSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
-	invoicesUpdateSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
-	invoicesUpdateSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 68)
-	invoicesUpdateSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 69)
-	invoicesUpdateSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
-	invoicesUpdateSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 71)
-	invoicesUpdateSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 72)
-	invoicesUpdateSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesUpdateSalesResponseFieldAdvanceOrder                 = big.NewInt(1 << 45)
+	invoicesUpdateSalesResponseFieldIssuedByName                 = big.NewInt(1 << 46)
+	invoicesUpdateSalesResponseFieldIssuedByTitle                = big.NewInt(1 << 47)
+	invoicesUpdateSalesResponseFieldReceivedByName               = big.NewInt(1 << 48)
+	invoicesUpdateSalesResponseFieldReceivedByTitle              = big.NewInt(1 << 49)
+	invoicesUpdateSalesResponseFieldLocale                       = big.NewInt(1 << 50)
+	invoicesUpdateSalesResponseFieldRecurringInvoiceID           = big.NewInt(1 << 51)
+	invoicesUpdateSalesResponseFieldLockedAt                     = big.NewInt(1 << 52)
+	invoicesUpdateSalesResponseFieldLockedBy                     = big.NewInt(1 << 53)
+	invoicesUpdateSalesResponseFieldPayToken                     = big.NewInt(1 << 54)
+	invoicesUpdateSalesResponseFieldPayLinkEnabled               = big.NewInt(1 << 55)
+	invoicesUpdateSalesResponseFieldDebtRemindersEnabled         = big.NewInt(1 << 56)
+	invoicesUpdateSalesResponseFieldEinvoiceSystem               = big.NewInt(1 << 57)
+	invoicesUpdateSalesResponseFieldEinvoiceTransport            = big.NewInt(1 << 58)
+	invoicesUpdateSalesResponseFieldEinvoiceMessageID            = big.NewInt(1 << 59)
+	invoicesUpdateSalesResponseFieldEinvoiceNumber               = big.NewInt(1 << 60)
+	invoicesUpdateSalesResponseFieldEinvoiceStatus               = big.NewInt(1 << 61)
+	invoicesUpdateSalesResponseFieldEinvoiceDetail               = big.NewInt(1 << 62)
+	invoicesUpdateSalesResponseFieldEinvoiceSentAt               = big.NewInt(0).Lsh(big.NewInt(1), 63)
+	invoicesUpdateSalesResponseFieldEinvoiceCheckedAt            = big.NewInt(0).Lsh(big.NewInt(1), 64)
+	invoicesUpdateSalesResponseFieldPeppolMessageID              = big.NewInt(0).Lsh(big.NewInt(1), 65)
+	invoicesUpdateSalesResponseFieldPeppolStatus                 = big.NewInt(0).Lsh(big.NewInt(1), 66)
+	invoicesUpdateSalesResponseFieldPeppolDetail                 = big.NewInt(0).Lsh(big.NewInt(1), 67)
+	invoicesUpdateSalesResponseFieldPeppolSentAt                 = big.NewInt(0).Lsh(big.NewInt(1), 68)
+	invoicesUpdateSalesResponseFieldPeppolCheckedAt              = big.NewInt(0).Lsh(big.NewInt(1), 69)
+	invoicesUpdateSalesResponseFieldCreatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 70)
+	invoicesUpdateSalesResponseFieldUpdatedAt                    = big.NewInt(0).Lsh(big.NewInt(1), 71)
+	invoicesUpdateSalesResponseFieldAdvanceAppliedAmount         = big.NewInt(0).Lsh(big.NewInt(1), 72)
+	invoicesUpdateSalesResponseFieldLines                        = big.NewInt(0).Lsh(big.NewInt(1), 73)
+	invoicesUpdateSalesResponseFieldVatEvidence                  = big.NewInt(0).Lsh(big.NewInt(1), 74)
 )
 
 type InvoicesUpdateSalesResponse struct {
@@ -42948,32 +45915,34 @@ type InvoicesUpdateSalesResponse struct {
 	SeriesLabel                  *string                               `json:"seriesLabel,omitempty" url:"seriesLabel,omitempty"`
 	DiscountPercent              string                                `json:"discountPercent" url:"discountPercent"`
 	OrderNumber                  *string                               `json:"orderNumber,omitempty" url:"orderNumber,omitempty"`
-	IssuedByName                 *string                               `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
-	IssuedByTitle                *string                               `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
-	ReceivedByName               *string                               `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
-	ReceivedByTitle              *string                               `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
-	Locale                       *string                               `json:"locale,omitempty" url:"locale,omitempty"`
-	RecurringInvoiceID           *string                               `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
-	LockedAt                     *time.Time                            `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
-	LockedBy                     *string                               `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
-	PayToken                     *string                               `json:"payToken,omitempty" url:"payToken,omitempty"`
-	PayLinkEnabled               bool                                  `json:"payLinkEnabled" url:"payLinkEnabled"`
-	DebtRemindersEnabled         bool                                  `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
-	EinvoiceSystem               *string                               `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
-	EinvoiceTransport            *string                               `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
-	EinvoiceMessageID            *string                               `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
-	EinvoiceNumber               *string                               `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
-	EinvoiceStatus               *string                               `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
-	EinvoiceDetail               *string                               `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
-	EinvoiceSentAt               *time.Time                            `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
-	EinvoiceCheckedAt            *time.Time                            `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
-	PeppolMessageID              *string                               `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
-	PeppolStatus                 *string                               `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
-	PeppolDetail                 *string                               `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
-	PeppolSentAt                 *time.Time                            `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
-	PeppolCheckedAt              *time.Time                            `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
-	CreatedAt                    time.Time                             `json:"createdAt" url:"createdAt"`
-	UpdatedAt                    time.Time                             `json:"updatedAt" url:"updatedAt"`
+	// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+	AdvanceOrder         *InvoicesUpdateSalesResponseAdvanceOrder `json:"advanceOrder,omitempty" url:"advanceOrder,omitempty"`
+	IssuedByName         *string                                  `json:"issuedByName,omitempty" url:"issuedByName,omitempty"`
+	IssuedByTitle        *string                                  `json:"issuedByTitle,omitempty" url:"issuedByTitle,omitempty"`
+	ReceivedByName       *string                                  `json:"receivedByName,omitempty" url:"receivedByName,omitempty"`
+	ReceivedByTitle      *string                                  `json:"receivedByTitle,omitempty" url:"receivedByTitle,omitempty"`
+	Locale               *string                                  `json:"locale,omitempty" url:"locale,omitempty"`
+	RecurringInvoiceID   *string                                  `json:"recurringInvoiceId,omitempty" url:"recurringInvoiceId,omitempty"`
+	LockedAt             *time.Time                               `json:"lockedAt,omitempty" url:"lockedAt,omitempty"`
+	LockedBy             *string                                  `json:"lockedBy,omitempty" url:"lockedBy,omitempty"`
+	PayToken             *string                                  `json:"payToken,omitempty" url:"payToken,omitempty"`
+	PayLinkEnabled       bool                                     `json:"payLinkEnabled" url:"payLinkEnabled"`
+	DebtRemindersEnabled bool                                     `json:"debtRemindersEnabled" url:"debtRemindersEnabled"`
+	EinvoiceSystem       *string                                  `json:"einvoiceSystem,omitempty" url:"einvoiceSystem,omitempty"`
+	EinvoiceTransport    *string                                  `json:"einvoiceTransport,omitempty" url:"einvoiceTransport,omitempty"`
+	EinvoiceMessageID    *string                                  `json:"einvoiceMessageId,omitempty" url:"einvoiceMessageId,omitempty"`
+	EinvoiceNumber       *string                                  `json:"einvoiceNumber,omitempty" url:"einvoiceNumber,omitempty"`
+	EinvoiceStatus       *string                                  `json:"einvoiceStatus,omitempty" url:"einvoiceStatus,omitempty"`
+	EinvoiceDetail       *string                                  `json:"einvoiceDetail,omitempty" url:"einvoiceDetail,omitempty"`
+	EinvoiceSentAt       *time.Time                               `json:"einvoiceSentAt,omitempty" url:"einvoiceSentAt,omitempty"`
+	EinvoiceCheckedAt    *time.Time                               `json:"einvoiceCheckedAt,omitempty" url:"einvoiceCheckedAt,omitempty"`
+	PeppolMessageID      *string                                  `json:"peppolMessageId,omitempty" url:"peppolMessageId,omitempty"`
+	PeppolStatus         *string                                  `json:"peppolStatus,omitempty" url:"peppolStatus,omitempty"`
+	PeppolDetail         *string                                  `json:"peppolDetail,omitempty" url:"peppolDetail,omitempty"`
+	PeppolSentAt         *time.Time                               `json:"peppolSentAt,omitempty" url:"peppolSentAt,omitempty"`
+	PeppolCheckedAt      *time.Time                               `json:"peppolCheckedAt,omitempty" url:"peppolCheckedAt,omitempty"`
+	CreatedAt            time.Time                                `json:"createdAt" url:"createdAt"`
+	UpdatedAt            time.Time                                `json:"updatedAt" url:"updatedAt"`
 	// Gross amount of an advance invoice applied to final invoices so far; null on other documents
 	AdvanceAppliedAmount *string                                 `json:"advanceAppliedAmount,omitempty" url:"advanceAppliedAmount,omitempty"`
 	Lines                []*InvoicesUpdateSalesResponseLinesItem `json:"lines" url:"lines"`
@@ -43299,6 +46268,13 @@ func (i *InvoicesUpdateSalesResponse) GetOrderNumber() *string {
 		return nil
 	}
 	return i.OrderNumber
+}
+
+func (i *InvoicesUpdateSalesResponse) GetAdvanceOrder() *InvoicesUpdateSalesResponseAdvanceOrder {
+	if i == nil {
+		return nil
+	}
+	return i.AdvanceOrder
 }
 
 func (i *InvoicesUpdateSalesResponse) GetIssuedByName() *string {
@@ -43833,6 +46809,13 @@ func (i *InvoicesUpdateSalesResponse) SetOrderNumber(orderNumber *string) {
 	i.require(invoicesUpdateSalesResponseFieldOrderNumber)
 }
 
+// SetAdvanceOrder sets the AdvanceOrder field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesResponse) SetAdvanceOrder(advanceOrder *InvoicesUpdateSalesResponseAdvanceOrder) {
+	i.AdvanceOrder = advanceOrder
+	i.require(invoicesUpdateSalesResponseFieldAdvanceOrder)
+}
+
 // SetIssuedByName sets the IssuedByName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *InvoicesUpdateSalesResponse) SetIssuedByName(issuedByName *string) {
@@ -44112,6 +47095,287 @@ func (i *InvoicesUpdateSalesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (i *InvoicesUpdateSalesResponse) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+var (
+	invoicesUpdateSalesResponseAdvanceOrderFieldLines = big.NewInt(1 << 0)
+)
+
+type InvoicesUpdateSalesResponseAdvanceOrder struct {
+	Lines []*InvoicesUpdateSalesResponseAdvanceOrderLinesItem `json:"lines" url:"lines"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrder) GetLines() []*InvoicesUpdateSalesResponseAdvanceOrderLinesItem {
+	if i == nil {
+		return nil
+	}
+	return i.Lines
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrder) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrder) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetLines sets the Lines field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesResponseAdvanceOrder) SetLines(lines []*InvoicesUpdateSalesResponseAdvanceOrderLinesItem) {
+	i.Lines = lines
+	i.require(invoicesUpdateSalesResponseAdvanceOrderFieldLines)
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrder) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesUpdateSalesResponseAdvanceOrder
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesUpdateSalesResponseAdvanceOrder(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrder) MarshalJSON() ([]byte, error) {
+	type embed InvoicesUpdateSalesResponseAdvanceOrder
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrder) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldDescription       = big.NewInt(1 << 0)
+	invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldUnit              = big.NewInt(1 << 1)
+	invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldQuantity          = big.NewInt(1 << 2)
+	invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat  = big.NewInt(1 << 3)
+	invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldNetAmount         = big.NewInt(1 << 4)
+	invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldVatAmount         = big.NewInt(1 << 5)
+	invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode = big.NewInt(1 << 6)
+	invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldVatRatePercent    = big.NewInt(1 << 7)
+)
+
+type InvoicesUpdateSalesResponseAdvanceOrderLinesItem struct {
+	Description       string  `json:"description" url:"description"`
+	Unit              *string `json:"unit,omitempty" url:"unit,omitempty"`
+	Quantity          *string `json:"quantity,omitempty" url:"quantity,omitempty"`
+	UnitPriceExclVat  *string `json:"unitPriceExclVat,omitempty" url:"unitPriceExclVat,omitempty"`
+	NetAmount         string  `json:"netAmount" url:"netAmount"`
+	VatAmount         string  `json:"vatAmount" url:"vatAmount"`
+	VatClassifierCode *string `json:"vatClassifierCode,omitempty" url:"vatClassifierCode,omitempty"`
+	VatRatePercent    *string `json:"vatRatePercent,omitempty" url:"vatRatePercent,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) GetDescription() string {
+	if i == nil {
+		return ""
+	}
+	return i.Description
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) GetUnit() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Unit
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) GetQuantity() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Quantity
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) GetUnitPriceExclVat() *string {
+	if i == nil {
+		return nil
+	}
+	return i.UnitPriceExclVat
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) GetNetAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.NetAmount
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) GetVatAmount() string {
+	if i == nil {
+		return ""
+	}
+	return i.VatAmount
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) GetVatClassifierCode() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatClassifierCode
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) GetVatRatePercent() *string {
+	if i == nil {
+		return nil
+	}
+	return i.VatRatePercent
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) SetDescription(description string) {
+	i.Description = description
+	i.require(invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldDescription)
+}
+
+// SetUnit sets the Unit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) SetUnit(unit *string) {
+	i.Unit = unit
+	i.require(invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldUnit)
+}
+
+// SetQuantity sets the Quantity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) SetQuantity(quantity *string) {
+	i.Quantity = quantity
+	i.require(invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldQuantity)
+}
+
+// SetUnitPriceExclVat sets the UnitPriceExclVat field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) SetUnitPriceExclVat(unitPriceExclVat *string) {
+	i.UnitPriceExclVat = unitPriceExclVat
+	i.require(invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldUnitPriceExclVat)
+}
+
+// SetNetAmount sets the NetAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) SetNetAmount(netAmount string) {
+	i.NetAmount = netAmount
+	i.require(invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldNetAmount)
+}
+
+// SetVatAmount sets the VatAmount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) SetVatAmount(vatAmount string) {
+	i.VatAmount = vatAmount
+	i.require(invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldVatAmount)
+}
+
+// SetVatClassifierCode sets the VatClassifierCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) SetVatClassifierCode(vatClassifierCode *string) {
+	i.VatClassifierCode = vatClassifierCode
+	i.require(invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldVatClassifierCode)
+}
+
+// SetVatRatePercent sets the VatRatePercent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) SetVatRatePercent(vatRatePercent *string) {
+	i.VatRatePercent = vatRatePercent
+	i.require(invoicesUpdateSalesResponseAdvanceOrderLinesItemFieldVatRatePercent)
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler InvoicesUpdateSalesResponseAdvanceOrderLinesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InvoicesUpdateSalesResponseAdvanceOrderLinesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) MarshalJSON() ([]byte, error) {
+	type embed InvoicesUpdateSalesResponseAdvanceOrderLinesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InvoicesUpdateSalesResponseAdvanceOrderLinesItem) String() string {
 	if i == nil {
 		return "<nil>"
 	}

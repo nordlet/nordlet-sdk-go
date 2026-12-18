@@ -240,22 +240,23 @@ var (
 	itemsCreateCatalogRequestFieldIsFreePrice             = big.NewInt(1 << 30)
 	itemsCreateCatalogRequestFieldExternalID              = big.NewInt(1 << 31)
 	itemsCreateCatalogRequestFieldIsReturnable            = big.NewInt(1 << 32)
-	itemsCreateCatalogRequestFieldCommentRequired         = big.NewInt(1 << 33)
-	itemsCreateCatalogRequestFieldPriceFrom               = big.NewInt(1 << 34)
-	itemsCreateCatalogRequestFieldPriceTo                 = big.NewInt(1 << 35)
-	itemsCreateCatalogRequestFieldMinPrice                = big.NewInt(1 << 36)
-	itemsCreateCatalogRequestFieldDiscountPercent         = big.NewInt(1 << 37)
-	itemsCreateCatalogRequestFieldMaxDiscountPercent      = big.NewInt(1 << 38)
-	itemsCreateCatalogRequestFieldLoyaltyPoints           = big.NewInt(1 << 39)
-	itemsCreateCatalogRequestFieldDepartment              = big.NewInt(1 << 40)
-	itemsCreateCatalogRequestFieldAgeRestriction          = big.NewInt(1 << 41)
-	itemsCreateCatalogRequestFieldPackageQuantity         = big.NewInt(1 << 42)
-	itemsCreateCatalogRequestFieldTaraCode                = big.NewInt(1 << 43)
-	itemsCreateCatalogRequestFieldCertificateNumber       = big.NewInt(1 << 44)
-	itemsCreateCatalogRequestFieldCertificateDate         = big.NewInt(1 << 45)
-	itemsCreateCatalogRequestFieldValidFrom               = big.NewInt(1 << 46)
-	itemsCreateCatalogRequestFieldValidTo                 = big.NewInt(1 << 47)
-	itemsCreateCatalogRequestFieldPosFlags                = big.NewInt(1 << 48)
+	itemsCreateCatalogRequestFieldPlAnnex15               = big.NewInt(1 << 33)
+	itemsCreateCatalogRequestFieldCommentRequired         = big.NewInt(1 << 34)
+	itemsCreateCatalogRequestFieldPriceFrom               = big.NewInt(1 << 35)
+	itemsCreateCatalogRequestFieldPriceTo                 = big.NewInt(1 << 36)
+	itemsCreateCatalogRequestFieldMinPrice                = big.NewInt(1 << 37)
+	itemsCreateCatalogRequestFieldDiscountPercent         = big.NewInt(1 << 38)
+	itemsCreateCatalogRequestFieldMaxDiscountPercent      = big.NewInt(1 << 39)
+	itemsCreateCatalogRequestFieldLoyaltyPoints           = big.NewInt(1 << 40)
+	itemsCreateCatalogRequestFieldDepartment              = big.NewInt(1 << 41)
+	itemsCreateCatalogRequestFieldAgeRestriction          = big.NewInt(1 << 42)
+	itemsCreateCatalogRequestFieldPackageQuantity         = big.NewInt(1 << 43)
+	itemsCreateCatalogRequestFieldTaraCode                = big.NewInt(1 << 44)
+	itemsCreateCatalogRequestFieldCertificateNumber       = big.NewInt(1 << 45)
+	itemsCreateCatalogRequestFieldCertificateDate         = big.NewInt(1 << 46)
+	itemsCreateCatalogRequestFieldValidFrom               = big.NewInt(1 << 47)
+	itemsCreateCatalogRequestFieldValidTo                 = big.NewInt(1 << 48)
+	itemsCreateCatalogRequestFieldPosFlags                = big.NewInt(1 << 49)
 )
 
 type ItemsCreateCatalogRequest struct {
@@ -294,22 +295,24 @@ type ItemsCreateCatalogRequest struct {
 	IsFreePrice             *bool                                                  `json:"isFreePrice,omitempty" url:"-"`
 	ExternalID              *string                                                `json:"externalId,omitempty" url:"-"`
 	IsReturnable            *bool                                                  `json:"isReturnable,omitempty" url:"-"`
-	CommentRequired         *bool                                                  `json:"commentRequired,omitempty" url:"-"`
-	PriceFrom               *time.Time                                             `json:"priceFrom,omitempty" url:"-" format:"date"`
-	PriceTo                 *time.Time                                             `json:"priceTo,omitempty" url:"-" format:"date"`
-	MinPrice                *string                                                `json:"minPrice,omitempty" url:"-"`
-	DiscountPercent         *string                                                `json:"discountPercent,omitempty" url:"-"`
-	MaxDiscountPercent      *string                                                `json:"maxDiscountPercent,omitempty" url:"-"`
-	LoyaltyPoints           *int64                                                 `json:"loyaltyPoints,omitempty" url:"-"`
-	Department              *string                                                `json:"department,omitempty" url:"-"`
-	AgeRestriction          *int64                                                 `json:"ageRestriction,omitempty" url:"-"`
-	PackageQuantity         *string                                                `json:"packageQuantity,omitempty" url:"-"`
-	TaraCode                *string                                                `json:"taraCode,omitempty" url:"-"`
-	CertificateNumber       *string                                                `json:"certificateNumber,omitempty" url:"-"`
-	CertificateDate         *time.Time                                             `json:"certificateDate,omitempty" url:"-" format:"date"`
-	ValidFrom               *time.Time                                             `json:"validFrom,omitempty" url:"-" format:"date"`
-	ValidTo                 *time.Time                                             `json:"validTo,omitempty" url:"-" format:"date"`
-	PosFlags                map[string]bool                                        `json:"posFlags,omitempty" url:"-"`
+	// True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)
+	PlAnnex15          *bool           `json:"plAnnex15,omitempty" url:"-"`
+	CommentRequired    *bool           `json:"commentRequired,omitempty" url:"-"`
+	PriceFrom          *time.Time      `json:"priceFrom,omitempty" url:"-" format:"date"`
+	PriceTo            *time.Time      `json:"priceTo,omitempty" url:"-" format:"date"`
+	MinPrice           *string         `json:"minPrice,omitempty" url:"-"`
+	DiscountPercent    *string         `json:"discountPercent,omitempty" url:"-"`
+	MaxDiscountPercent *string         `json:"maxDiscountPercent,omitempty" url:"-"`
+	LoyaltyPoints      *int64          `json:"loyaltyPoints,omitempty" url:"-"`
+	Department         *string         `json:"department,omitempty" url:"-"`
+	AgeRestriction     *int64          `json:"ageRestriction,omitempty" url:"-"`
+	PackageQuantity    *string         `json:"packageQuantity,omitempty" url:"-"`
+	TaraCode           *string         `json:"taraCode,omitempty" url:"-"`
+	CertificateNumber  *string         `json:"certificateNumber,omitempty" url:"-"`
+	CertificateDate    *time.Time      `json:"certificateDate,omitempty" url:"-" format:"date"`
+	ValidFrom          *time.Time      `json:"validFrom,omitempty" url:"-" format:"date"`
+	ValidTo            *time.Time      `json:"validTo,omitempty" url:"-" format:"date"`
+	PosFlags           map[string]bool `json:"posFlags,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -551,6 +554,13 @@ func (i *ItemsCreateCatalogRequest) SetExternalID(externalID *string) {
 func (i *ItemsCreateCatalogRequest) SetIsReturnable(isReturnable *bool) {
 	i.IsReturnable = isReturnable
 	i.require(itemsCreateCatalogRequestFieldIsReturnable)
+}
+
+// SetPlAnnex15 sets the PlAnnex15 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ItemsCreateCatalogRequest) SetPlAnnex15(plAnnex15 *bool) {
+	i.PlAnnex15 = plAnnex15
+	i.require(itemsCreateCatalogRequestFieldPlAnnex15)
 }
 
 // SetCommentRequired sets the CommentRequired field and marks it as non-optional;
@@ -1641,22 +1651,23 @@ var (
 	itemsUpdateCatalogRequestFieldIsFreePrice             = big.NewInt(1 << 31)
 	itemsUpdateCatalogRequestFieldExternalID              = big.NewInt(1 << 32)
 	itemsUpdateCatalogRequestFieldIsReturnable            = big.NewInt(1 << 33)
-	itemsUpdateCatalogRequestFieldCommentRequired         = big.NewInt(1 << 34)
-	itemsUpdateCatalogRequestFieldPriceFrom               = big.NewInt(1 << 35)
-	itemsUpdateCatalogRequestFieldPriceTo                 = big.NewInt(1 << 36)
-	itemsUpdateCatalogRequestFieldMinPrice                = big.NewInt(1 << 37)
-	itemsUpdateCatalogRequestFieldDiscountPercent         = big.NewInt(1 << 38)
-	itemsUpdateCatalogRequestFieldMaxDiscountPercent      = big.NewInt(1 << 39)
-	itemsUpdateCatalogRequestFieldLoyaltyPoints           = big.NewInt(1 << 40)
-	itemsUpdateCatalogRequestFieldDepartment              = big.NewInt(1 << 41)
-	itemsUpdateCatalogRequestFieldAgeRestriction          = big.NewInt(1 << 42)
-	itemsUpdateCatalogRequestFieldPackageQuantity         = big.NewInt(1 << 43)
-	itemsUpdateCatalogRequestFieldTaraCode                = big.NewInt(1 << 44)
-	itemsUpdateCatalogRequestFieldCertificateNumber       = big.NewInt(1 << 45)
-	itemsUpdateCatalogRequestFieldCertificateDate         = big.NewInt(1 << 46)
-	itemsUpdateCatalogRequestFieldValidFrom               = big.NewInt(1 << 47)
-	itemsUpdateCatalogRequestFieldValidTo                 = big.NewInt(1 << 48)
-	itemsUpdateCatalogRequestFieldPosFlags                = big.NewInt(1 << 49)
+	itemsUpdateCatalogRequestFieldPlAnnex15               = big.NewInt(1 << 34)
+	itemsUpdateCatalogRequestFieldCommentRequired         = big.NewInt(1 << 35)
+	itemsUpdateCatalogRequestFieldPriceFrom               = big.NewInt(1 << 36)
+	itemsUpdateCatalogRequestFieldPriceTo                 = big.NewInt(1 << 37)
+	itemsUpdateCatalogRequestFieldMinPrice                = big.NewInt(1 << 38)
+	itemsUpdateCatalogRequestFieldDiscountPercent         = big.NewInt(1 << 39)
+	itemsUpdateCatalogRequestFieldMaxDiscountPercent      = big.NewInt(1 << 40)
+	itemsUpdateCatalogRequestFieldLoyaltyPoints           = big.NewInt(1 << 41)
+	itemsUpdateCatalogRequestFieldDepartment              = big.NewInt(1 << 42)
+	itemsUpdateCatalogRequestFieldAgeRestriction          = big.NewInt(1 << 43)
+	itemsUpdateCatalogRequestFieldPackageQuantity         = big.NewInt(1 << 44)
+	itemsUpdateCatalogRequestFieldTaraCode                = big.NewInt(1 << 45)
+	itemsUpdateCatalogRequestFieldCertificateNumber       = big.NewInt(1 << 46)
+	itemsUpdateCatalogRequestFieldCertificateDate         = big.NewInt(1 << 47)
+	itemsUpdateCatalogRequestFieldValidFrom               = big.NewInt(1 << 48)
+	itemsUpdateCatalogRequestFieldValidTo                 = big.NewInt(1 << 49)
+	itemsUpdateCatalogRequestFieldPosFlags                = big.NewInt(1 << 50)
 )
 
 type ItemsUpdateCatalogRequest struct {
@@ -1696,22 +1707,24 @@ type ItemsUpdateCatalogRequest struct {
 	IsFreePrice             *bool                                                  `json:"isFreePrice,omitempty" url:"-"`
 	ExternalID              *string                                                `json:"externalId,omitempty" url:"-"`
 	IsReturnable            *bool                                                  `json:"isReturnable,omitempty" url:"-"`
-	CommentRequired         *bool                                                  `json:"commentRequired,omitempty" url:"-"`
-	PriceFrom               *time.Time                                             `json:"priceFrom,omitempty" url:"-" format:"date"`
-	PriceTo                 *time.Time                                             `json:"priceTo,omitempty" url:"-" format:"date"`
-	MinPrice                *string                                                `json:"minPrice,omitempty" url:"-"`
-	DiscountPercent         *string                                                `json:"discountPercent,omitempty" url:"-"`
-	MaxDiscountPercent      *string                                                `json:"maxDiscountPercent,omitempty" url:"-"`
-	LoyaltyPoints           *int64                                                 `json:"loyaltyPoints,omitempty" url:"-"`
-	Department              *string                                                `json:"department,omitempty" url:"-"`
-	AgeRestriction          *int64                                                 `json:"ageRestriction,omitempty" url:"-"`
-	PackageQuantity         *string                                                `json:"packageQuantity,omitempty" url:"-"`
-	TaraCode                *string                                                `json:"taraCode,omitempty" url:"-"`
-	CertificateNumber       *string                                                `json:"certificateNumber,omitempty" url:"-"`
-	CertificateDate         *time.Time                                             `json:"certificateDate,omitempty" url:"-" format:"date"`
-	ValidFrom               *time.Time                                             `json:"validFrom,omitempty" url:"-" format:"date"`
-	ValidTo                 *time.Time                                             `json:"validTo,omitempty" url:"-" format:"date"`
-	PosFlags                map[string]*bool                                       `json:"posFlags,omitempty" url:"-"`
+	// True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)
+	PlAnnex15          *bool            `json:"plAnnex15,omitempty" url:"-"`
+	CommentRequired    *bool            `json:"commentRequired,omitempty" url:"-"`
+	PriceFrom          *time.Time       `json:"priceFrom,omitempty" url:"-" format:"date"`
+	PriceTo            *time.Time       `json:"priceTo,omitempty" url:"-" format:"date"`
+	MinPrice           *string          `json:"minPrice,omitempty" url:"-"`
+	DiscountPercent    *string          `json:"discountPercent,omitempty" url:"-"`
+	MaxDiscountPercent *string          `json:"maxDiscountPercent,omitempty" url:"-"`
+	LoyaltyPoints      *int64           `json:"loyaltyPoints,omitempty" url:"-"`
+	Department         *string          `json:"department,omitempty" url:"-"`
+	AgeRestriction     *int64           `json:"ageRestriction,omitempty" url:"-"`
+	PackageQuantity    *string          `json:"packageQuantity,omitempty" url:"-"`
+	TaraCode           *string          `json:"taraCode,omitempty" url:"-"`
+	CertificateNumber  *string          `json:"certificateNumber,omitempty" url:"-"`
+	CertificateDate    *time.Time       `json:"certificateDate,omitempty" url:"-" format:"date"`
+	ValidFrom          *time.Time       `json:"validFrom,omitempty" url:"-" format:"date"`
+	ValidTo            *time.Time       `json:"validTo,omitempty" url:"-" format:"date"`
+	PosFlags           map[string]*bool `json:"posFlags,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1960,6 +1973,13 @@ func (i *ItemsUpdateCatalogRequest) SetExternalID(externalID *string) {
 func (i *ItemsUpdateCatalogRequest) SetIsReturnable(isReturnable *bool) {
 	i.IsReturnable = isReturnable
 	i.require(itemsUpdateCatalogRequestFieldIsReturnable)
+}
+
+// SetPlAnnex15 sets the PlAnnex15 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ItemsUpdateCatalogRequest) SetPlAnnex15(plAnnex15 *bool) {
+	i.PlAnnex15 = plAnnex15
+	i.require(itemsUpdateCatalogRequestFieldPlAnnex15)
 }
 
 // SetCommentRequired sets the CommentRequired field and marks it as non-optional;
@@ -3351,24 +3371,25 @@ var (
 	itemsCreateCatalogResponseFieldIsFreePrice             = big.NewInt(1 << 32)
 	itemsCreateCatalogResponseFieldExternalID              = big.NewInt(1 << 33)
 	itemsCreateCatalogResponseFieldIsReturnable            = big.NewInt(1 << 34)
-	itemsCreateCatalogResponseFieldCommentRequired         = big.NewInt(1 << 35)
-	itemsCreateCatalogResponseFieldPriceFrom               = big.NewInt(1 << 36)
-	itemsCreateCatalogResponseFieldPriceTo                 = big.NewInt(1 << 37)
-	itemsCreateCatalogResponseFieldMinPrice                = big.NewInt(1 << 38)
-	itemsCreateCatalogResponseFieldDiscountPercent         = big.NewInt(1 << 39)
-	itemsCreateCatalogResponseFieldMaxDiscountPercent      = big.NewInt(1 << 40)
-	itemsCreateCatalogResponseFieldLoyaltyPoints           = big.NewInt(1 << 41)
-	itemsCreateCatalogResponseFieldDepartment              = big.NewInt(1 << 42)
-	itemsCreateCatalogResponseFieldAgeRestriction          = big.NewInt(1 << 43)
-	itemsCreateCatalogResponseFieldPackageQuantity         = big.NewInt(1 << 44)
-	itemsCreateCatalogResponseFieldTaraCode                = big.NewInt(1 << 45)
-	itemsCreateCatalogResponseFieldCertificateNumber       = big.NewInt(1 << 46)
-	itemsCreateCatalogResponseFieldCertificateDate         = big.NewInt(1 << 47)
-	itemsCreateCatalogResponseFieldValidFrom               = big.NewInt(1 << 48)
-	itemsCreateCatalogResponseFieldValidTo                 = big.NewInt(1 << 49)
-	itemsCreateCatalogResponseFieldPosFlags                = big.NewInt(1 << 50)
-	itemsCreateCatalogResponseFieldCreatedAt               = big.NewInt(1 << 51)
-	itemsCreateCatalogResponseFieldUpdatedAt               = big.NewInt(1 << 52)
+	itemsCreateCatalogResponseFieldPlAnnex15               = big.NewInt(1 << 35)
+	itemsCreateCatalogResponseFieldCommentRequired         = big.NewInt(1 << 36)
+	itemsCreateCatalogResponseFieldPriceFrom               = big.NewInt(1 << 37)
+	itemsCreateCatalogResponseFieldPriceTo                 = big.NewInt(1 << 38)
+	itemsCreateCatalogResponseFieldMinPrice                = big.NewInt(1 << 39)
+	itemsCreateCatalogResponseFieldDiscountPercent         = big.NewInt(1 << 40)
+	itemsCreateCatalogResponseFieldMaxDiscountPercent      = big.NewInt(1 << 41)
+	itemsCreateCatalogResponseFieldLoyaltyPoints           = big.NewInt(1 << 42)
+	itemsCreateCatalogResponseFieldDepartment              = big.NewInt(1 << 43)
+	itemsCreateCatalogResponseFieldAgeRestriction          = big.NewInt(1 << 44)
+	itemsCreateCatalogResponseFieldPackageQuantity         = big.NewInt(1 << 45)
+	itemsCreateCatalogResponseFieldTaraCode                = big.NewInt(1 << 46)
+	itemsCreateCatalogResponseFieldCertificateNumber       = big.NewInt(1 << 47)
+	itemsCreateCatalogResponseFieldCertificateDate         = big.NewInt(1 << 48)
+	itemsCreateCatalogResponseFieldValidFrom               = big.NewInt(1 << 49)
+	itemsCreateCatalogResponseFieldValidTo                 = big.NewInt(1 << 50)
+	itemsCreateCatalogResponseFieldPosFlags                = big.NewInt(1 << 51)
+	itemsCreateCatalogResponseFieldCreatedAt               = big.NewInt(1 << 52)
+	itemsCreateCatalogResponseFieldUpdatedAt               = big.NewInt(1 << 53)
 )
 
 type ItemsCreateCatalogResponse struct {
@@ -3407,6 +3428,7 @@ type ItemsCreateCatalogResponse struct {
 	IsFreePrice             bool                                                    `json:"isFreePrice" url:"isFreePrice"`
 	ExternalID              *string                                                 `json:"externalId,omitempty" url:"externalId,omitempty"`
 	IsReturnable            bool                                                    `json:"isReturnable" url:"isReturnable"`
+	PlAnnex15               bool                                                    `json:"plAnnex15" url:"plAnnex15"`
 	CommentRequired         bool                                                    `json:"commentRequired" url:"commentRequired"`
 	PriceFrom               *string                                                 `json:"priceFrom,omitempty" url:"priceFrom,omitempty"`
 	PriceTo                 *string                                                 `json:"priceTo,omitempty" url:"priceTo,omitempty"`
@@ -3676,6 +3698,13 @@ func (i *ItemsCreateCatalogResponse) GetIsReturnable() bool {
 		return false
 	}
 	return i.IsReturnable
+}
+
+func (i *ItemsCreateCatalogResponse) GetPlAnnex15() bool {
+	if i == nil {
+		return false
+	}
+	return i.PlAnnex15
 }
 
 func (i *ItemsCreateCatalogResponse) GetCommentRequired() bool {
@@ -4061,6 +4090,13 @@ func (i *ItemsCreateCatalogResponse) SetExternalID(externalID *string) {
 func (i *ItemsCreateCatalogResponse) SetIsReturnable(isReturnable bool) {
 	i.IsReturnable = isReturnable
 	i.require(itemsCreateCatalogResponseFieldIsReturnable)
+}
+
+// SetPlAnnex15 sets the PlAnnex15 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ItemsCreateCatalogResponse) SetPlAnnex15(plAnnex15 bool) {
+	i.PlAnnex15 = plAnnex15
+	i.require(itemsCreateCatalogResponseFieldPlAnnex15)
 }
 
 // SetCommentRequired sets the CommentRequired field and marks it as non-optional;
@@ -5101,24 +5137,25 @@ var (
 	itemsGetCatalogResponseFieldIsFreePrice             = big.NewInt(1 << 32)
 	itemsGetCatalogResponseFieldExternalID              = big.NewInt(1 << 33)
 	itemsGetCatalogResponseFieldIsReturnable            = big.NewInt(1 << 34)
-	itemsGetCatalogResponseFieldCommentRequired         = big.NewInt(1 << 35)
-	itemsGetCatalogResponseFieldPriceFrom               = big.NewInt(1 << 36)
-	itemsGetCatalogResponseFieldPriceTo                 = big.NewInt(1 << 37)
-	itemsGetCatalogResponseFieldMinPrice                = big.NewInt(1 << 38)
-	itemsGetCatalogResponseFieldDiscountPercent         = big.NewInt(1 << 39)
-	itemsGetCatalogResponseFieldMaxDiscountPercent      = big.NewInt(1 << 40)
-	itemsGetCatalogResponseFieldLoyaltyPoints           = big.NewInt(1 << 41)
-	itemsGetCatalogResponseFieldDepartment              = big.NewInt(1 << 42)
-	itemsGetCatalogResponseFieldAgeRestriction          = big.NewInt(1 << 43)
-	itemsGetCatalogResponseFieldPackageQuantity         = big.NewInt(1 << 44)
-	itemsGetCatalogResponseFieldTaraCode                = big.NewInt(1 << 45)
-	itemsGetCatalogResponseFieldCertificateNumber       = big.NewInt(1 << 46)
-	itemsGetCatalogResponseFieldCertificateDate         = big.NewInt(1 << 47)
-	itemsGetCatalogResponseFieldValidFrom               = big.NewInt(1 << 48)
-	itemsGetCatalogResponseFieldValidTo                 = big.NewInt(1 << 49)
-	itemsGetCatalogResponseFieldPosFlags                = big.NewInt(1 << 50)
-	itemsGetCatalogResponseFieldCreatedAt               = big.NewInt(1 << 51)
-	itemsGetCatalogResponseFieldUpdatedAt               = big.NewInt(1 << 52)
+	itemsGetCatalogResponseFieldPlAnnex15               = big.NewInt(1 << 35)
+	itemsGetCatalogResponseFieldCommentRequired         = big.NewInt(1 << 36)
+	itemsGetCatalogResponseFieldPriceFrom               = big.NewInt(1 << 37)
+	itemsGetCatalogResponseFieldPriceTo                 = big.NewInt(1 << 38)
+	itemsGetCatalogResponseFieldMinPrice                = big.NewInt(1 << 39)
+	itemsGetCatalogResponseFieldDiscountPercent         = big.NewInt(1 << 40)
+	itemsGetCatalogResponseFieldMaxDiscountPercent      = big.NewInt(1 << 41)
+	itemsGetCatalogResponseFieldLoyaltyPoints           = big.NewInt(1 << 42)
+	itemsGetCatalogResponseFieldDepartment              = big.NewInt(1 << 43)
+	itemsGetCatalogResponseFieldAgeRestriction          = big.NewInt(1 << 44)
+	itemsGetCatalogResponseFieldPackageQuantity         = big.NewInt(1 << 45)
+	itemsGetCatalogResponseFieldTaraCode                = big.NewInt(1 << 46)
+	itemsGetCatalogResponseFieldCertificateNumber       = big.NewInt(1 << 47)
+	itemsGetCatalogResponseFieldCertificateDate         = big.NewInt(1 << 48)
+	itemsGetCatalogResponseFieldValidFrom               = big.NewInt(1 << 49)
+	itemsGetCatalogResponseFieldValidTo                 = big.NewInt(1 << 50)
+	itemsGetCatalogResponseFieldPosFlags                = big.NewInt(1 << 51)
+	itemsGetCatalogResponseFieldCreatedAt               = big.NewInt(1 << 52)
+	itemsGetCatalogResponseFieldUpdatedAt               = big.NewInt(1 << 53)
 )
 
 type ItemsGetCatalogResponse struct {
@@ -5157,6 +5194,7 @@ type ItemsGetCatalogResponse struct {
 	IsFreePrice             bool                                                 `json:"isFreePrice" url:"isFreePrice"`
 	ExternalID              *string                                              `json:"externalId,omitempty" url:"externalId,omitempty"`
 	IsReturnable            bool                                                 `json:"isReturnable" url:"isReturnable"`
+	PlAnnex15               bool                                                 `json:"plAnnex15" url:"plAnnex15"`
 	CommentRequired         bool                                                 `json:"commentRequired" url:"commentRequired"`
 	PriceFrom               *string                                              `json:"priceFrom,omitempty" url:"priceFrom,omitempty"`
 	PriceTo                 *string                                              `json:"priceTo,omitempty" url:"priceTo,omitempty"`
@@ -5426,6 +5464,13 @@ func (i *ItemsGetCatalogResponse) GetIsReturnable() bool {
 		return false
 	}
 	return i.IsReturnable
+}
+
+func (i *ItemsGetCatalogResponse) GetPlAnnex15() bool {
+	if i == nil {
+		return false
+	}
+	return i.PlAnnex15
 }
 
 func (i *ItemsGetCatalogResponse) GetCommentRequired() bool {
@@ -5811,6 +5856,13 @@ func (i *ItemsGetCatalogResponse) SetExternalID(externalID *string) {
 func (i *ItemsGetCatalogResponse) SetIsReturnable(isReturnable bool) {
 	i.IsReturnable = isReturnable
 	i.require(itemsGetCatalogResponseFieldIsReturnable)
+}
+
+// SetPlAnnex15 sets the PlAnnex15 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ItemsGetCatalogResponse) SetPlAnnex15(plAnnex15 bool) {
+	i.PlAnnex15 = plAnnex15
+	i.require(itemsGetCatalogResponseFieldPlAnnex15)
 }
 
 // SetCommentRequired sets the CommentRequired field and marks it as non-optional;
@@ -7938,24 +7990,25 @@ var (
 	itemsListCatalogResponseRowsItemFieldIsFreePrice             = big.NewInt(1 << 32)
 	itemsListCatalogResponseRowsItemFieldExternalID              = big.NewInt(1 << 33)
 	itemsListCatalogResponseRowsItemFieldIsReturnable            = big.NewInt(1 << 34)
-	itemsListCatalogResponseRowsItemFieldCommentRequired         = big.NewInt(1 << 35)
-	itemsListCatalogResponseRowsItemFieldPriceFrom               = big.NewInt(1 << 36)
-	itemsListCatalogResponseRowsItemFieldPriceTo                 = big.NewInt(1 << 37)
-	itemsListCatalogResponseRowsItemFieldMinPrice                = big.NewInt(1 << 38)
-	itemsListCatalogResponseRowsItemFieldDiscountPercent         = big.NewInt(1 << 39)
-	itemsListCatalogResponseRowsItemFieldMaxDiscountPercent      = big.NewInt(1 << 40)
-	itemsListCatalogResponseRowsItemFieldLoyaltyPoints           = big.NewInt(1 << 41)
-	itemsListCatalogResponseRowsItemFieldDepartment              = big.NewInt(1 << 42)
-	itemsListCatalogResponseRowsItemFieldAgeRestriction          = big.NewInt(1 << 43)
-	itemsListCatalogResponseRowsItemFieldPackageQuantity         = big.NewInt(1 << 44)
-	itemsListCatalogResponseRowsItemFieldTaraCode                = big.NewInt(1 << 45)
-	itemsListCatalogResponseRowsItemFieldCertificateNumber       = big.NewInt(1 << 46)
-	itemsListCatalogResponseRowsItemFieldCertificateDate         = big.NewInt(1 << 47)
-	itemsListCatalogResponseRowsItemFieldValidFrom               = big.NewInt(1 << 48)
-	itemsListCatalogResponseRowsItemFieldValidTo                 = big.NewInt(1 << 49)
-	itemsListCatalogResponseRowsItemFieldPosFlags                = big.NewInt(1 << 50)
-	itemsListCatalogResponseRowsItemFieldCreatedAt               = big.NewInt(1 << 51)
-	itemsListCatalogResponseRowsItemFieldUpdatedAt               = big.NewInt(1 << 52)
+	itemsListCatalogResponseRowsItemFieldPlAnnex15               = big.NewInt(1 << 35)
+	itemsListCatalogResponseRowsItemFieldCommentRequired         = big.NewInt(1 << 36)
+	itemsListCatalogResponseRowsItemFieldPriceFrom               = big.NewInt(1 << 37)
+	itemsListCatalogResponseRowsItemFieldPriceTo                 = big.NewInt(1 << 38)
+	itemsListCatalogResponseRowsItemFieldMinPrice                = big.NewInt(1 << 39)
+	itemsListCatalogResponseRowsItemFieldDiscountPercent         = big.NewInt(1 << 40)
+	itemsListCatalogResponseRowsItemFieldMaxDiscountPercent      = big.NewInt(1 << 41)
+	itemsListCatalogResponseRowsItemFieldLoyaltyPoints           = big.NewInt(1 << 42)
+	itemsListCatalogResponseRowsItemFieldDepartment              = big.NewInt(1 << 43)
+	itemsListCatalogResponseRowsItemFieldAgeRestriction          = big.NewInt(1 << 44)
+	itemsListCatalogResponseRowsItemFieldPackageQuantity         = big.NewInt(1 << 45)
+	itemsListCatalogResponseRowsItemFieldTaraCode                = big.NewInt(1 << 46)
+	itemsListCatalogResponseRowsItemFieldCertificateNumber       = big.NewInt(1 << 47)
+	itemsListCatalogResponseRowsItemFieldCertificateDate         = big.NewInt(1 << 48)
+	itemsListCatalogResponseRowsItemFieldValidFrom               = big.NewInt(1 << 49)
+	itemsListCatalogResponseRowsItemFieldValidTo                 = big.NewInt(1 << 50)
+	itemsListCatalogResponseRowsItemFieldPosFlags                = big.NewInt(1 << 51)
+	itemsListCatalogResponseRowsItemFieldCreatedAt               = big.NewInt(1 << 52)
+	itemsListCatalogResponseRowsItemFieldUpdatedAt               = big.NewInt(1 << 53)
 )
 
 type ItemsListCatalogResponseRowsItem struct {
@@ -7994,6 +8047,7 @@ type ItemsListCatalogResponseRowsItem struct {
 	IsFreePrice             bool                                                          `json:"isFreePrice" url:"isFreePrice"`
 	ExternalID              *string                                                       `json:"externalId,omitempty" url:"externalId,omitempty"`
 	IsReturnable            bool                                                          `json:"isReturnable" url:"isReturnable"`
+	PlAnnex15               bool                                                          `json:"plAnnex15" url:"plAnnex15"`
 	CommentRequired         bool                                                          `json:"commentRequired" url:"commentRequired"`
 	PriceFrom               *string                                                       `json:"priceFrom,omitempty" url:"priceFrom,omitempty"`
 	PriceTo                 *string                                                       `json:"priceTo,omitempty" url:"priceTo,omitempty"`
@@ -8263,6 +8317,13 @@ func (i *ItemsListCatalogResponseRowsItem) GetIsReturnable() bool {
 		return false
 	}
 	return i.IsReturnable
+}
+
+func (i *ItemsListCatalogResponseRowsItem) GetPlAnnex15() bool {
+	if i == nil {
+		return false
+	}
+	return i.PlAnnex15
 }
 
 func (i *ItemsListCatalogResponseRowsItem) GetCommentRequired() bool {
@@ -8648,6 +8709,13 @@ func (i *ItemsListCatalogResponseRowsItem) SetExternalID(externalID *string) {
 func (i *ItemsListCatalogResponseRowsItem) SetIsReturnable(isReturnable bool) {
 	i.IsReturnable = isReturnable
 	i.require(itemsListCatalogResponseRowsItemFieldIsReturnable)
+}
+
+// SetPlAnnex15 sets the PlAnnex15 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ItemsListCatalogResponseRowsItem) SetPlAnnex15(plAnnex15 bool) {
+	i.PlAnnex15 = plAnnex15
+	i.require(itemsListCatalogResponseRowsItemFieldPlAnnex15)
 }
 
 // SetCommentRequired sets the CommentRequired field and marks it as non-optional;
@@ -10998,24 +11066,25 @@ var (
 	itemsUpdateCatalogResponseFieldIsFreePrice             = big.NewInt(1 << 32)
 	itemsUpdateCatalogResponseFieldExternalID              = big.NewInt(1 << 33)
 	itemsUpdateCatalogResponseFieldIsReturnable            = big.NewInt(1 << 34)
-	itemsUpdateCatalogResponseFieldCommentRequired         = big.NewInt(1 << 35)
-	itemsUpdateCatalogResponseFieldPriceFrom               = big.NewInt(1 << 36)
-	itemsUpdateCatalogResponseFieldPriceTo                 = big.NewInt(1 << 37)
-	itemsUpdateCatalogResponseFieldMinPrice                = big.NewInt(1 << 38)
-	itemsUpdateCatalogResponseFieldDiscountPercent         = big.NewInt(1 << 39)
-	itemsUpdateCatalogResponseFieldMaxDiscountPercent      = big.NewInt(1 << 40)
-	itemsUpdateCatalogResponseFieldLoyaltyPoints           = big.NewInt(1 << 41)
-	itemsUpdateCatalogResponseFieldDepartment              = big.NewInt(1 << 42)
-	itemsUpdateCatalogResponseFieldAgeRestriction          = big.NewInt(1 << 43)
-	itemsUpdateCatalogResponseFieldPackageQuantity         = big.NewInt(1 << 44)
-	itemsUpdateCatalogResponseFieldTaraCode                = big.NewInt(1 << 45)
-	itemsUpdateCatalogResponseFieldCertificateNumber       = big.NewInt(1 << 46)
-	itemsUpdateCatalogResponseFieldCertificateDate         = big.NewInt(1 << 47)
-	itemsUpdateCatalogResponseFieldValidFrom               = big.NewInt(1 << 48)
-	itemsUpdateCatalogResponseFieldValidTo                 = big.NewInt(1 << 49)
-	itemsUpdateCatalogResponseFieldPosFlags                = big.NewInt(1 << 50)
-	itemsUpdateCatalogResponseFieldCreatedAt               = big.NewInt(1 << 51)
-	itemsUpdateCatalogResponseFieldUpdatedAt               = big.NewInt(1 << 52)
+	itemsUpdateCatalogResponseFieldPlAnnex15               = big.NewInt(1 << 35)
+	itemsUpdateCatalogResponseFieldCommentRequired         = big.NewInt(1 << 36)
+	itemsUpdateCatalogResponseFieldPriceFrom               = big.NewInt(1 << 37)
+	itemsUpdateCatalogResponseFieldPriceTo                 = big.NewInt(1 << 38)
+	itemsUpdateCatalogResponseFieldMinPrice                = big.NewInt(1 << 39)
+	itemsUpdateCatalogResponseFieldDiscountPercent         = big.NewInt(1 << 40)
+	itemsUpdateCatalogResponseFieldMaxDiscountPercent      = big.NewInt(1 << 41)
+	itemsUpdateCatalogResponseFieldLoyaltyPoints           = big.NewInt(1 << 42)
+	itemsUpdateCatalogResponseFieldDepartment              = big.NewInt(1 << 43)
+	itemsUpdateCatalogResponseFieldAgeRestriction          = big.NewInt(1 << 44)
+	itemsUpdateCatalogResponseFieldPackageQuantity         = big.NewInt(1 << 45)
+	itemsUpdateCatalogResponseFieldTaraCode                = big.NewInt(1 << 46)
+	itemsUpdateCatalogResponseFieldCertificateNumber       = big.NewInt(1 << 47)
+	itemsUpdateCatalogResponseFieldCertificateDate         = big.NewInt(1 << 48)
+	itemsUpdateCatalogResponseFieldValidFrom               = big.NewInt(1 << 49)
+	itemsUpdateCatalogResponseFieldValidTo                 = big.NewInt(1 << 50)
+	itemsUpdateCatalogResponseFieldPosFlags                = big.NewInt(1 << 51)
+	itemsUpdateCatalogResponseFieldCreatedAt               = big.NewInt(1 << 52)
+	itemsUpdateCatalogResponseFieldUpdatedAt               = big.NewInt(1 << 53)
 )
 
 type ItemsUpdateCatalogResponse struct {
@@ -11054,6 +11123,7 @@ type ItemsUpdateCatalogResponse struct {
 	IsFreePrice             bool                                                    `json:"isFreePrice" url:"isFreePrice"`
 	ExternalID              *string                                                 `json:"externalId,omitempty" url:"externalId,omitempty"`
 	IsReturnable            bool                                                    `json:"isReturnable" url:"isReturnable"`
+	PlAnnex15               bool                                                    `json:"plAnnex15" url:"plAnnex15"`
 	CommentRequired         bool                                                    `json:"commentRequired" url:"commentRequired"`
 	PriceFrom               *string                                                 `json:"priceFrom,omitempty" url:"priceFrom,omitempty"`
 	PriceTo                 *string                                                 `json:"priceTo,omitempty" url:"priceTo,omitempty"`
@@ -11323,6 +11393,13 @@ func (i *ItemsUpdateCatalogResponse) GetIsReturnable() bool {
 		return false
 	}
 	return i.IsReturnable
+}
+
+func (i *ItemsUpdateCatalogResponse) GetPlAnnex15() bool {
+	if i == nil {
+		return false
+	}
+	return i.PlAnnex15
 }
 
 func (i *ItemsUpdateCatalogResponse) GetCommentRequired() bool {
@@ -11708,6 +11785,13 @@ func (i *ItemsUpdateCatalogResponse) SetExternalID(externalID *string) {
 func (i *ItemsUpdateCatalogResponse) SetIsReturnable(isReturnable bool) {
 	i.IsReturnable = isReturnable
 	i.require(itemsUpdateCatalogResponseFieldIsReturnable)
+}
+
+// SetPlAnnex15 sets the PlAnnex15 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *ItemsUpdateCatalogResponse) SetPlAnnex15(plAnnex15 bool) {
+	i.PlAnnex15 = plAnnex15
+	i.require(itemsUpdateCatalogResponseFieldPlAnnex15)
 }
 
 // SetCommentRequired sets the CommentRequired field and marks it as non-optional;

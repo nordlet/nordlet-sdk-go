@@ -605,6 +605,14 @@ func TestSettersItemsCreateCatalogRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPlAnnex15", func(t *testing.T) {
+		obj := &ItemsCreateCatalogRequest{}
+		var fernTestValuePlAnnex15 *bool
+		obj.SetPlAnnex15(fernTestValuePlAnnex15)
+		assert.Equal(t, fernTestValuePlAnnex15, obj.PlAnnex15)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCommentRequired", func(t *testing.T) {
 		obj := &ItemsCreateCatalogRequest{}
 		var fernTestValueCommentRequired *bool
@@ -1736,6 +1744,37 @@ func TestSettersMarkExplicitItemsCreateCatalogRequest(t *testing.T) {
 
 		// Act
 		obj.SetIsReturnable(fernTestValueIsReturnable)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPlAnnex15_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ItemsCreateCatalogRequest{}
+		var fernTestValuePlAnnex15 *bool
+
+		// Act
+		obj.SetPlAnnex15(fernTestValuePlAnnex15)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -4252,6 +4291,14 @@ func TestSettersItemsUpdateCatalogRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPlAnnex15", func(t *testing.T) {
+		obj := &ItemsUpdateCatalogRequest{}
+		var fernTestValuePlAnnex15 *bool
+		obj.SetPlAnnex15(fernTestValuePlAnnex15)
+		assert.Equal(t, fernTestValuePlAnnex15, obj.PlAnnex15)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCommentRequired", func(t *testing.T) {
 		obj := &ItemsUpdateCatalogRequest{}
 		var fernTestValueCommentRequired *bool
@@ -5414,6 +5461,37 @@ func TestSettersMarkExplicitItemsUpdateCatalogRequest(t *testing.T) {
 
 		// Act
 		obj.SetIsReturnable(fernTestValueIsReturnable)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPlAnnex15_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ItemsUpdateCatalogRequest{}
+		var fernTestValuePlAnnex15 *bool
+
+		// Act
+		obj.SetPlAnnex15(fernTestValuePlAnnex15)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -8207,6 +8285,14 @@ func TestSettersItemsCreateCatalogResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPlAnnex15", func(t *testing.T) {
+		obj := &ItemsCreateCatalogResponse{}
+		var fernTestValuePlAnnex15 bool
+		obj.SetPlAnnex15(fernTestValuePlAnnex15)
+		assert.Equal(t, fernTestValuePlAnnex15, obj.PlAnnex15)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCommentRequired", func(t *testing.T) {
 		obj := &ItemsCreateCatalogResponse{}
 		var fernTestValueCommentRequired bool
@@ -9437,6 +9523,29 @@ func TestGettersItemsCreateCatalogResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetIsReturnable() // Should return zero value
+	})
+
+	t.Run("GetPlAnnex15", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ItemsCreateCatalogResponse{}
+		var expected bool
+		obj.PlAnnex15 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPlAnnex15(), "getter should return the property value")
+	})
+
+	t.Run("GetPlAnnex15_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ItemsCreateCatalogResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPlAnnex15() // Should return zero value
 	})
 
 	t.Run("GetCommentRequired", func(t *testing.T) {
@@ -11068,6 +11177,37 @@ func TestSettersMarkExplicitItemsCreateCatalogResponse(t *testing.T) {
 
 		// Act
 		obj.SetIsReturnable(fernTestValueIsReturnable)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPlAnnex15_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ItemsCreateCatalogResponse{}
+		var fernTestValuePlAnnex15 bool
+
+		// Act
+		obj.SetPlAnnex15(fernTestValuePlAnnex15)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -13400,6 +13540,14 @@ func TestSettersItemsGetCatalogResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPlAnnex15", func(t *testing.T) {
+		obj := &ItemsGetCatalogResponse{}
+		var fernTestValuePlAnnex15 bool
+		obj.SetPlAnnex15(fernTestValuePlAnnex15)
+		assert.Equal(t, fernTestValuePlAnnex15, obj.PlAnnex15)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCommentRequired", func(t *testing.T) {
 		obj := &ItemsGetCatalogResponse{}
 		var fernTestValueCommentRequired bool
@@ -14630,6 +14778,29 @@ func TestGettersItemsGetCatalogResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetIsReturnable() // Should return zero value
+	})
+
+	t.Run("GetPlAnnex15", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ItemsGetCatalogResponse{}
+		var expected bool
+		obj.PlAnnex15 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPlAnnex15(), "getter should return the property value")
+	})
+
+	t.Run("GetPlAnnex15_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ItemsGetCatalogResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPlAnnex15() // Should return zero value
 	})
 
 	t.Run("GetCommentRequired", func(t *testing.T) {
@@ -16261,6 +16432,37 @@ func TestSettersMarkExplicitItemsGetCatalogResponse(t *testing.T) {
 
 		// Act
 		obj.SetIsReturnable(fernTestValueIsReturnable)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPlAnnex15_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ItemsGetCatalogResponse{}
+		var fernTestValuePlAnnex15 bool
+
+		// Act
+		obj.SetPlAnnex15(fernTestValuePlAnnex15)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -20258,6 +20460,14 @@ func TestSettersItemsListCatalogResponseRowsItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPlAnnex15", func(t *testing.T) {
+		obj := &ItemsListCatalogResponseRowsItem{}
+		var fernTestValuePlAnnex15 bool
+		obj.SetPlAnnex15(fernTestValuePlAnnex15)
+		assert.Equal(t, fernTestValuePlAnnex15, obj.PlAnnex15)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCommentRequired", func(t *testing.T) {
 		obj := &ItemsListCatalogResponseRowsItem{}
 		var fernTestValueCommentRequired bool
@@ -21488,6 +21698,29 @@ func TestGettersItemsListCatalogResponseRowsItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetIsReturnable() // Should return zero value
+	})
+
+	t.Run("GetPlAnnex15", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ItemsListCatalogResponseRowsItem{}
+		var expected bool
+		obj.PlAnnex15 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPlAnnex15(), "getter should return the property value")
+	})
+
+	t.Run("GetPlAnnex15_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ItemsListCatalogResponseRowsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPlAnnex15() // Should return zero value
 	})
 
 	t.Run("GetCommentRequired", func(t *testing.T) {
@@ -23119,6 +23352,37 @@ func TestSettersMarkExplicitItemsListCatalogResponseRowsItem(t *testing.T) {
 
 		// Act
 		obj.SetIsReturnable(fernTestValueIsReturnable)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPlAnnex15_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ItemsListCatalogResponseRowsItem{}
+		var fernTestValuePlAnnex15 bool
+
+		// Act
+		obj.SetPlAnnex15(fernTestValuePlAnnex15)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -28227,6 +28491,14 @@ func TestSettersItemsUpdateCatalogResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPlAnnex15", func(t *testing.T) {
+		obj := &ItemsUpdateCatalogResponse{}
+		var fernTestValuePlAnnex15 bool
+		obj.SetPlAnnex15(fernTestValuePlAnnex15)
+		assert.Equal(t, fernTestValuePlAnnex15, obj.PlAnnex15)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCommentRequired", func(t *testing.T) {
 		obj := &ItemsUpdateCatalogResponse{}
 		var fernTestValueCommentRequired bool
@@ -29457,6 +29729,29 @@ func TestGettersItemsUpdateCatalogResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetIsReturnable() // Should return zero value
+	})
+
+	t.Run("GetPlAnnex15", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ItemsUpdateCatalogResponse{}
+		var expected bool
+		obj.PlAnnex15 = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPlAnnex15(), "getter should return the property value")
+	})
+
+	t.Run("GetPlAnnex15_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ItemsUpdateCatalogResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPlAnnex15() // Should return zero value
 	})
 
 	t.Run("GetCommentRequired", func(t *testing.T) {
@@ -31088,6 +31383,37 @@ func TestSettersMarkExplicitItemsUpdateCatalogResponse(t *testing.T) {
 
 		// Act
 		obj.SetIsReturnable(fernTestValueIsReturnable)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPlAnnex15_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ItemsUpdateCatalogResponse{}
+		var fernTestValuePlAnnex15 bool
+
+		// Act
+		obj.SetPlAnnex15(fernTestValuePlAnnex15)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

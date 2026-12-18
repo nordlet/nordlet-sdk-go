@@ -1402,6 +1402,7 @@ type SubscriptionsCreateWebhooksRequestEventsItem string
 const (
 	SubscriptionsCreateWebhooksRequestEventsItemAgreementInvoiceGenerated     SubscriptionsCreateWebhooksRequestEventsItem = "agreement.invoice_generated"
 	SubscriptionsCreateWebhooksRequestEventsItemBankFeedSynced                SubscriptionsCreateWebhooksRequestEventsItem = "bank_feed.synced"
+	SubscriptionsCreateWebhooksRequestEventsItemDocumentCaptureKsefReceived   SubscriptionsCreateWebhooksRequestEventsItem = "document_capture.ksef_received"
 	SubscriptionsCreateWebhooksRequestEventsItemDocumentCapturePeppolReceived SubscriptionsCreateWebhooksRequestEventsItem = "document_capture.peppol_received"
 	SubscriptionsCreateWebhooksRequestEventsItemFilingFailed                  SubscriptionsCreateWebhooksRequestEventsItem = "filing.failed"
 	SubscriptionsCreateWebhooksRequestEventsItemFilingRejected                SubscriptionsCreateWebhooksRequestEventsItem = "filing.rejected"
@@ -1430,6 +1431,9 @@ const (
 	SubscriptionsCreateWebhooksRequestEventsItemReportFailed                  SubscriptionsCreateWebhooksRequestEventsItem = "report.failed"
 	SubscriptionsCreateWebhooksRequestEventsItemRevenueRecognitionModified    SubscriptionsCreateWebhooksRequestEventsItem = "revenue_recognition.modified"
 	SubscriptionsCreateWebhooksRequestEventsItemRevenueRecognitionPosted      SubscriptionsCreateWebhooksRequestEventsItem = "revenue_recognition.posted"
+	SubscriptionsCreateWebhooksRequestEventsItemSaleInvoiceEinvoiceAccepted   SubscriptionsCreateWebhooksRequestEventsItem = "sale_invoice.einvoice_accepted"
+	SubscriptionsCreateWebhooksRequestEventsItemSaleInvoiceEinvoiceFailed     SubscriptionsCreateWebhooksRequestEventsItem = "sale_invoice.einvoice_failed"
+	SubscriptionsCreateWebhooksRequestEventsItemSaleInvoiceEinvoiceRejected   SubscriptionsCreateWebhooksRequestEventsItem = "sale_invoice.einvoice_rejected"
 	SubscriptionsCreateWebhooksRequestEventsItemSaleInvoiceEinvoiceSent       SubscriptionsCreateWebhooksRequestEventsItem = "sale_invoice.einvoice_sent"
 	SubscriptionsCreateWebhooksRequestEventsItemSaleInvoiceIssued             SubscriptionsCreateWebhooksRequestEventsItem = "sale_invoice.issued"
 	SubscriptionsCreateWebhooksRequestEventsItemSaleInvoicePaid               SubscriptionsCreateWebhooksRequestEventsItem = "sale_invoice.paid"
@@ -1458,6 +1462,8 @@ func NewSubscriptionsCreateWebhooksRequestEventsItemFromString(s string) (Subscr
 		return SubscriptionsCreateWebhooksRequestEventsItemAgreementInvoiceGenerated, nil
 	case "bank_feed.synced":
 		return SubscriptionsCreateWebhooksRequestEventsItemBankFeedSynced, nil
+	case "document_capture.ksef_received":
+		return SubscriptionsCreateWebhooksRequestEventsItemDocumentCaptureKsefReceived, nil
 	case "document_capture.peppol_received":
 		return SubscriptionsCreateWebhooksRequestEventsItemDocumentCapturePeppolReceived, nil
 	case "filing.failed":
@@ -1514,6 +1520,12 @@ func NewSubscriptionsCreateWebhooksRequestEventsItemFromString(s string) (Subscr
 		return SubscriptionsCreateWebhooksRequestEventsItemRevenueRecognitionModified, nil
 	case "revenue_recognition.posted":
 		return SubscriptionsCreateWebhooksRequestEventsItemRevenueRecognitionPosted, nil
+	case "sale_invoice.einvoice_accepted":
+		return SubscriptionsCreateWebhooksRequestEventsItemSaleInvoiceEinvoiceAccepted, nil
+	case "sale_invoice.einvoice_failed":
+		return SubscriptionsCreateWebhooksRequestEventsItemSaleInvoiceEinvoiceFailed, nil
+	case "sale_invoice.einvoice_rejected":
+		return SubscriptionsCreateWebhooksRequestEventsItemSaleInvoiceEinvoiceRejected, nil
 	case "sale_invoice.einvoice_sent":
 		return SubscriptionsCreateWebhooksRequestEventsItemSaleInvoiceEinvoiceSent, nil
 	case "sale_invoice.issued":
@@ -3067,6 +3079,7 @@ type SubscriptionsUpdateWebhooksRequestEventsItem string
 const (
 	SubscriptionsUpdateWebhooksRequestEventsItemAgreementInvoiceGenerated     SubscriptionsUpdateWebhooksRequestEventsItem = "agreement.invoice_generated"
 	SubscriptionsUpdateWebhooksRequestEventsItemBankFeedSynced                SubscriptionsUpdateWebhooksRequestEventsItem = "bank_feed.synced"
+	SubscriptionsUpdateWebhooksRequestEventsItemDocumentCaptureKsefReceived   SubscriptionsUpdateWebhooksRequestEventsItem = "document_capture.ksef_received"
 	SubscriptionsUpdateWebhooksRequestEventsItemDocumentCapturePeppolReceived SubscriptionsUpdateWebhooksRequestEventsItem = "document_capture.peppol_received"
 	SubscriptionsUpdateWebhooksRequestEventsItemFilingFailed                  SubscriptionsUpdateWebhooksRequestEventsItem = "filing.failed"
 	SubscriptionsUpdateWebhooksRequestEventsItemFilingRejected                SubscriptionsUpdateWebhooksRequestEventsItem = "filing.rejected"
@@ -3095,6 +3108,9 @@ const (
 	SubscriptionsUpdateWebhooksRequestEventsItemReportFailed                  SubscriptionsUpdateWebhooksRequestEventsItem = "report.failed"
 	SubscriptionsUpdateWebhooksRequestEventsItemRevenueRecognitionModified    SubscriptionsUpdateWebhooksRequestEventsItem = "revenue_recognition.modified"
 	SubscriptionsUpdateWebhooksRequestEventsItemRevenueRecognitionPosted      SubscriptionsUpdateWebhooksRequestEventsItem = "revenue_recognition.posted"
+	SubscriptionsUpdateWebhooksRequestEventsItemSaleInvoiceEinvoiceAccepted   SubscriptionsUpdateWebhooksRequestEventsItem = "sale_invoice.einvoice_accepted"
+	SubscriptionsUpdateWebhooksRequestEventsItemSaleInvoiceEinvoiceFailed     SubscriptionsUpdateWebhooksRequestEventsItem = "sale_invoice.einvoice_failed"
+	SubscriptionsUpdateWebhooksRequestEventsItemSaleInvoiceEinvoiceRejected   SubscriptionsUpdateWebhooksRequestEventsItem = "sale_invoice.einvoice_rejected"
 	SubscriptionsUpdateWebhooksRequestEventsItemSaleInvoiceEinvoiceSent       SubscriptionsUpdateWebhooksRequestEventsItem = "sale_invoice.einvoice_sent"
 	SubscriptionsUpdateWebhooksRequestEventsItemSaleInvoiceIssued             SubscriptionsUpdateWebhooksRequestEventsItem = "sale_invoice.issued"
 	SubscriptionsUpdateWebhooksRequestEventsItemSaleInvoicePaid               SubscriptionsUpdateWebhooksRequestEventsItem = "sale_invoice.paid"
@@ -3123,6 +3139,8 @@ func NewSubscriptionsUpdateWebhooksRequestEventsItemFromString(s string) (Subscr
 		return SubscriptionsUpdateWebhooksRequestEventsItemAgreementInvoiceGenerated, nil
 	case "bank_feed.synced":
 		return SubscriptionsUpdateWebhooksRequestEventsItemBankFeedSynced, nil
+	case "document_capture.ksef_received":
+		return SubscriptionsUpdateWebhooksRequestEventsItemDocumentCaptureKsefReceived, nil
 	case "document_capture.peppol_received":
 		return SubscriptionsUpdateWebhooksRequestEventsItemDocumentCapturePeppolReceived, nil
 	case "filing.failed":
@@ -3179,6 +3197,12 @@ func NewSubscriptionsUpdateWebhooksRequestEventsItemFromString(s string) (Subscr
 		return SubscriptionsUpdateWebhooksRequestEventsItemRevenueRecognitionModified, nil
 	case "revenue_recognition.posted":
 		return SubscriptionsUpdateWebhooksRequestEventsItemRevenueRecognitionPosted, nil
+	case "sale_invoice.einvoice_accepted":
+		return SubscriptionsUpdateWebhooksRequestEventsItemSaleInvoiceEinvoiceAccepted, nil
+	case "sale_invoice.einvoice_failed":
+		return SubscriptionsUpdateWebhooksRequestEventsItemSaleInvoiceEinvoiceFailed, nil
+	case "sale_invoice.einvoice_rejected":
+		return SubscriptionsUpdateWebhooksRequestEventsItemSaleInvoiceEinvoiceRejected, nil
 	case "sale_invoice.einvoice_sent":
 		return SubscriptionsUpdateWebhooksRequestEventsItemSaleInvoiceEinvoiceSent, nil
 	case "sale_invoice.issued":

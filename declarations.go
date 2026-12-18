@@ -6109,6 +6109,54 @@ func (p *PlKsefReceivedListDeclarationsRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	plKsefReceivedSyncDeclarationsRequestFieldFrom = big.NewInt(1 << 0)
+)
+
+type PlKsefReceivedSyncDeclarationsRequest struct {
+	From *time.Time `json:"from,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (p *PlKsefReceivedSyncDeclarationsRequest) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlKsefReceivedSyncDeclarationsRequest) SetFrom(from *time.Time) {
+	p.From = from
+	p.require(plKsefReceivedSyncDeclarationsRequestFieldFrom)
+}
+
+func (p *PlKsefReceivedSyncDeclarationsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler PlKsefReceivedSyncDeclarationsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*p = PlKsefReceivedSyncDeclarationsRequest(body)
+	return nil
+}
+
+func (p *PlKsefReceivedSyncDeclarationsRequest) MarshalJSON() ([]byte, error) {
+	type embed PlKsefReceivedSyncDeclarationsRequest
+	var marshaler = struct {
+		embed
+		From *internal.DateTime `json:"from,omitempty"`
+	}{
+		embed: embed(*p),
+		From:  internal.NewOptionalDateTime(p.From),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	plPit11GenerateDeclarationsRequestFieldYear = big.NewInt(1 << 0)
 )
 
@@ -76122,6 +76170,179 @@ func (p *PlKsefReceivedListDeclarationsResponseRowsItem) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	plKsefReceivedSyncDeclarationsResponseFieldState   = big.NewInt(1 << 0)
+	plKsefReceivedSyncDeclarationsResponseFieldFrom    = big.NewInt(1 << 1)
+	plKsefReceivedSyncDeclarationsResponseFieldStored  = big.NewInt(1 << 2)
+	plKsefReceivedSyncDeclarationsResponseFieldLinked  = big.NewInt(1 << 3)
+	plKsefReceivedSyncDeclarationsResponseFieldSkipped = big.NewInt(1 << 4)
+)
+
+type PlKsefReceivedSyncDeclarationsResponse struct {
+	State   PlKsefReceivedSyncDeclarationsResponseState `json:"state" url:"state"`
+	From    *string                                     `json:"from,omitempty" url:"from,omitempty"`
+	Stored  int64                                       `json:"stored" url:"stored"`
+	Linked  int64                                       `json:"linked" url:"linked"`
+	Skipped int64                                       `json:"skipped" url:"skipped"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PlKsefReceivedSyncDeclarationsResponse) GetState() PlKsefReceivedSyncDeclarationsResponseState {
+	if p == nil {
+		return ""
+	}
+	return p.State
+}
+
+func (p *PlKsefReceivedSyncDeclarationsResponse) GetFrom() *string {
+	if p == nil {
+		return nil
+	}
+	return p.From
+}
+
+func (p *PlKsefReceivedSyncDeclarationsResponse) GetStored() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.Stored
+}
+
+func (p *PlKsefReceivedSyncDeclarationsResponse) GetLinked() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.Linked
+}
+
+func (p *PlKsefReceivedSyncDeclarationsResponse) GetSkipped() int64 {
+	if p == nil {
+		return 0
+	}
+	return p.Skipped
+}
+
+func (p *PlKsefReceivedSyncDeclarationsResponse) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PlKsefReceivedSyncDeclarationsResponse) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetState sets the State field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlKsefReceivedSyncDeclarationsResponse) SetState(state PlKsefReceivedSyncDeclarationsResponseState) {
+	p.State = state
+	p.require(plKsefReceivedSyncDeclarationsResponseFieldState)
+}
+
+// SetFrom sets the From field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlKsefReceivedSyncDeclarationsResponse) SetFrom(from *string) {
+	p.From = from
+	p.require(plKsefReceivedSyncDeclarationsResponseFieldFrom)
+}
+
+// SetStored sets the Stored field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlKsefReceivedSyncDeclarationsResponse) SetStored(stored int64) {
+	p.Stored = stored
+	p.require(plKsefReceivedSyncDeclarationsResponseFieldStored)
+}
+
+// SetLinked sets the Linked field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlKsefReceivedSyncDeclarationsResponse) SetLinked(linked int64) {
+	p.Linked = linked
+	p.require(plKsefReceivedSyncDeclarationsResponseFieldLinked)
+}
+
+// SetSkipped sets the Skipped field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PlKsefReceivedSyncDeclarationsResponse) SetSkipped(skipped int64) {
+	p.Skipped = skipped
+	p.require(plKsefReceivedSyncDeclarationsResponseFieldSkipped)
+}
+
+func (p *PlKsefReceivedSyncDeclarationsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler PlKsefReceivedSyncDeclarationsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PlKsefReceivedSyncDeclarationsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PlKsefReceivedSyncDeclarationsResponse) MarshalJSON() ([]byte, error) {
+	type embed PlKsefReceivedSyncDeclarationsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PlKsefReceivedSyncDeclarationsResponse) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+type PlKsefReceivedSyncDeclarationsResponseState string
+
+const (
+	PlKsefReceivedSyncDeclarationsResponseStateStarted PlKsefReceivedSyncDeclarationsResponseState = "started"
+	PlKsefReceivedSyncDeclarationsResponseStatePending PlKsefReceivedSyncDeclarationsResponseState = "pending"
+	PlKsefReceivedSyncDeclarationsResponseStateDone    PlKsefReceivedSyncDeclarationsResponseState = "done"
+)
+
+func NewPlKsefReceivedSyncDeclarationsResponseStateFromString(s string) (PlKsefReceivedSyncDeclarationsResponseState, error) {
+	switch s {
+	case "started":
+		return PlKsefReceivedSyncDeclarationsResponseStateStarted, nil
+	case "pending":
+		return PlKsefReceivedSyncDeclarationsResponseStatePending, nil
+	case "done":
+		return PlKsefReceivedSyncDeclarationsResponseStateDone, nil
+	}
+	var t PlKsefReceivedSyncDeclarationsResponseState
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PlKsefReceivedSyncDeclarationsResponseState) Ptr() *PlKsefReceivedSyncDeclarationsResponseState {
+	return &p
 }
 
 var (
